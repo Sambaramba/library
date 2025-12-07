@@ -3,11 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Page Title</title>
+    <title>Library app</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
+    <div class="header">
+        <h1>myLibrary</h1>
+        <button type="button">New book</button>
+    </div>
+    <div id="modal-wrapper">
+        <dialog id="modal">
+            <form action="">
+                <div>
+                    <label for="author"></label>
+                    <input type="text" id="author" name="author" required>
+                </div>
+                <div>
+                    <label for="title"></label>
+                    <input type="text"id="title" name="title" required>
+                </div>
+                <div>
+                    <label for="pages"></label>
+                    <input type="number" id="pages" name="pages" required>
+                </div>
+                <div>
+                    <label for="ifRead"></label>
+                    <input type="text" id="ifRead" name="ifRead" pattern="^([yY]|[nN]|[yY][eE][sS]|[nN][oO])$" required>
+                </div>
+                <button type="submit">add book</button>
+            </form>
+        </dialog>
+    </div>
+    <div class="main-container">
+        
+    </div>
     
 </body>
 </html>
