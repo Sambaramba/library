@@ -56,3 +56,53 @@ h1, h2, h3, h4, h5, h6 {
 #root, #__next {
   isolation: isolate;
 }
+
+/*----------MODAL STYLES------------*/
+
+* {
+  /* border: 1px solid red; */
+}
+
+#modal {
+  border-radius: 5px;
+  padding: 30px;
+  min-width: 90%;
+  position: relative;
+}
+
+dialog::backdrop {
+  background-color: purple;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 95%;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+input:not([type=text]),
+form > div:last-of-type > :last-child {
+  width: 10rem;
+}
+
+form > button {
+  margin-top: 2rem;
+  width: 25%;
+  align-self: center;
+  border-radius: 1.5rem;
+  height: 2rem;
+  background-color: orange;
+}
+
+#modal > :last-child {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
