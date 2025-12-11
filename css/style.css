@@ -59,10 +59,44 @@ h1, h2, h3, h4, h5, h6 {
 
 :root {
   /*custom colors*/
+  --green: rgb(79, 251, 174);
   --orange: hsl(32, 95%, 55%);
   --purple: hsl(257, 97%, 71%);
+
+  /*Custom fonts sizes*/
+  --medium: 1rem;
+  --x-large: 3rem;
   
 }
+
+/*-----------Header section-------------*/
+
+#header {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-evenly; */
+  height: 15vh;
+  background-color: var(--green);
+  padding-right: 10%;
+}
+
+h1 {
+  margin: auto;
+  font-size: var(--x-large);
+  /* text-decoration: underline; */
+}
+
+#header > #new-book-button {
+  /* justify-self: end; */
+  /* margin-left: auto; */
+  background-color: var(--purple);
+  padding: 0.5rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  font-size: var(--medium);
+}
+
+/*------------------------------------------*/
 
 /*----------MODAL STYLES------------*/
 
