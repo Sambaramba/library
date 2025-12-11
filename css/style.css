@@ -99,6 +99,7 @@ h1 {
   background-color: var(--purple);
   padding: 0.5rem 2rem;
   border-radius: 0.5rem;
+  border-width: 0.1875rem;
   font-weight: bold;
   font-size: var(--medium);
 }
