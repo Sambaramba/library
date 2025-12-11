@@ -8,13 +8,12 @@
     <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="header">
-        <h1>myLibrary</h1>
+    <div id="header">
+        <h1>my Library</h1>
         <button type="button" id="new-book-button">New book</button>
     </div>
     <div id="modal-wrapper">
         <dialog id="modal" closeby="any">
-            <button type="button" id="close-button">X</button>
             <form action="" method="dialog">
                 <div>
                     <label for="author">Author</label>
@@ -32,8 +31,9 @@
                     <label for="ifRead">Have you read the book?</label>
                     <input type="text" id="ifRead" name="ifRead" pattern="^([yY]|[nN]|[yY][eE][sS]|[nN][oO])$" required placeholder="Y/N, Yes/No">
                 </div>
-                <button type="submit">add book</button>
+                <button type="submit" id="add-book-button">add book</button>
             </form>
+            <button type="button" id="close-button">X</button>
         </dialog>
     </div>
     <div class="main-container">
