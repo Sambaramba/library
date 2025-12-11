@@ -57,6 +57,13 @@ h1, h2, h3, h4, h5, h6 {
   isolation: isolate;
 }
 
+:root {
+  /*custom colors*/
+  --orange: hsl(32, 95%, 55%);
+  --purple: hsl(257, 97%, 71%);
+  
+}
+
 /*----------MODAL STYLES------------*/
 
 * {
@@ -71,7 +78,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 dialog::backdrop {
-  background-color: purple;
+  background-color: var(--purple);
 }
 
 form {
@@ -98,7 +105,7 @@ form > button {
   align-self: center;
   border-radius: 1.5rem;
   height: 2rem;
-  background-color: orange;
+  background-color: var(--orange);
 }
 
 #modal > :last-child {
