@@ -118,6 +118,7 @@ function addBookToLibrary(author, title, pages, ifRead) {
 
 const newBookButton = document.querySelector("#new-book-button");
 const modal = document.querySelector("#modal");
+const closeButton = document.querySelector("#close-button");
 
 function openCheck(modal) {
   if (modal.open) {
@@ -132,6 +133,13 @@ newBookButton.addEventListener("click", () => {
     openCheck(modal);
 })
 
+closeButton.addEventListener("click", () => {
+    modal.close();
+    openCheck(modal);
+})
+
+
+
 
 
 addBookToLibrary("Joesph Heller", "Catch22", 443, "No")
@@ -145,9 +153,9 @@ addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 // console.log(library);
 
-sortAlphabetically(library);
+// sortAlphabetically(library);
 
-removeDuplicate(library);
+// removeDuplicate(library);
 
 // function displayBookOnPage() {
 
