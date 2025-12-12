@@ -119,6 +119,10 @@ function addBookToLibrary(author, title, pages, ifRead) {
 const newBookButton = document.querySelector("#new-book-button");
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
+const addBookButton = document.querySelector("#add-book-button")
+
+//add focus on new button on page load.
+newBookButton.focus();
 
 function openCheck(modal) {
   if (modal.open) {
@@ -133,10 +137,33 @@ newBookButton.addEventListener("click", () => {
     openCheck(modal);
 })
 
+newBookButton.addEventListener("keydown", (event) => {
+    console.log(event.key);
+    if(event.key === "Enter" && newBookButton.focus()) {
+        modal.showModal();
+        openCheck(modal);
+    }
+})
+
+
 closeButton.addEventListener("click", () => {
     modal.close();
     openCheck(modal);
 })
+
+closeButton.addEventListener("keydown", (event) => {
+    console.log(event.key);
+    if(event.key === "Escape" ||
+        (event.key ==="Enter" && closeButton.focus())
+    ) {
+    modal.close();
+    openCheck(modal);
+    }
+})
+
+// addBookButton.addEventListener("click",(event) => {
+
+// });
 
 
 
