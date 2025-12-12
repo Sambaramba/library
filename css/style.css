@@ -75,6 +75,11 @@ body {
   min-width: 100vw;
 }
 
+#header,
+#main-container {
+  padding-right: 10%;
+}
+
 #header {
   display: flex;
   align-items: center;
@@ -83,7 +88,7 @@ body {
   width: 97%;
   margin: 1rem auto;
   background-color: var(--green);
-  padding-right: 10%;
+  /* padding-right: 10%; */
   border: 0.5rem solid var(--purple);
 }
 
