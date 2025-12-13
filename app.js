@@ -1,5 +1,5 @@
 
-
+const form = document.querySelector("#book-form");
 const newBookButton = document.querySelector("#new-book-button");
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
@@ -17,6 +17,7 @@ function Book(author, title, pages, ifRead) {
     this.pages = pages;
     //Does id stay the same?
     this.id = crypto.randomUUID();
+    this.ifRead = ifRead;
     this.sayIfRead = function() {
         if (typeof ifRead !== "string") {
             console.log(`${typeof ifRead} is not a string`);
@@ -52,7 +53,7 @@ function Book(author, title, pages, ifRead) {
 //global variables for each book property
 //get formData input for each and store in variables
 //return anything?
-const form = document.querySelector("#book-form");
+
 
 function getFormData(event) {
     event.preventDefault();
@@ -89,11 +90,6 @@ function addBookToLibrary(author, title, pages, ifRead) {
 }
 
 
-
-
-let authorValue = document.querySelector("#author").value;
-
-console.log(author.textContent);
 
 //add focus on new button on page load.
 newBookButton.focus();
@@ -156,11 +152,28 @@ addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 //add to #main-container;
 
 
-// function displayBookOnPage(event) {
-       
-//     library.forEach()
 
-// }
+//for each book
+//add card div
+//append to main-container
+//add each book property values to a div
+// append them to the card div in order
+
+function displayBooksOnPage(array) {
+       
+    array.forEach((book) => {
+        const newDiv = document.createElement('div');
+        newDiv.classList.add("card");
+        newDiv.textContent = `${book.author}${book.title}${book.pages}${book.ifRead}`;
+        console.log(book.author);
+        console.log(book.title);
+        console.log(book.pages);
+        console.log(book.ifRead);
+    })
+
+}
+
+displayBooksOnPage(library);
 
 // addBookButton.addEventListener("click",displayBookOnPage);
 
