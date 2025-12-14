@@ -140,16 +140,20 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
+  border-left: 0.25rem solid var(--purple);
+  border-right: 0.25rem solid var(--purple);
 }
 
 .grid-header {
   font-weight: var(--bold);
-  border: 0.25rem solid var(--purple);
+  border-top: 0.25rem solid var(--purple);
+  border-bottom: 0.25rem solid var(--purple);
+  /* border: 0.25rem solid var(--purple); */
   /* background-color: var(--green); */
 
 }
 
-div.grid-header + div.grid-header {
+div.grid-item + div.grid-item {
   border-left: none;
 }
 
