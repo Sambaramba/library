@@ -66,6 +66,9 @@ h1, h2, h3, h4, h5, h6 {
   /*Custom fonts sizes*/
   --medium: 1rem;
   --x-large: 3rem;
+
+  /*Custom font weights*/
+  --bold: 700;
   
 }
 
@@ -75,9 +78,14 @@ body {
   min-width: 100vw;
 }
 
-#header,
-#main-container {
-  padding-right: 10%;
+/* #header,
+#grid-container {
+  width: 97%;
+} */
+
+#app-container {
+  padding: 1%;
+  padding-bottom: 0;
 }
 
 #header {
@@ -85,10 +93,10 @@ body {
   align-items: center;
   /* justify-content: space-evenly; */
   height: 15vh;
-  width: 97%;
-  margin: 1rem auto;
+  /* width: 97%; */
+  /* margin: 1rem auto; */
   background-color: var(--green);
-  /* padding-right: 10%; */
+  padding-right: 10%;
   border: 0.5rem solid var(--purple);
 }
 
@@ -112,18 +120,69 @@ h1 {
 
 /*------main section-----------------*/
 
-#main-container {
+/* #main-container {
+  display: flex;
+  gap: 5%;
+} */
+
+#grid-container {
+  margin-top: 1%;
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+  grid-template-columns: repeat(2,2fr) repeat(4, 1fr);
+  /* grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); */
+  grid-template-rows: 4rem;
+  grid-auto-rows: 5rem;
   overflow-y: auto;
 }
 
+.grid-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-header {
+  font-weight: var(--bold);
+  border: 0.25rem solid var(--purple);
+  /* background-color: var(--green); */
+
+}
+
+div.grid-header + div.grid-header {
+  border-left: none;
+}
+
+.author-column {
+  grid-column: 1 / 2;
+}
+
+.title-column {
+  grid-column: 2/3;
+}
+
+.pages-column {
+  grid-column: 3/4;
+}
+
+.ifRead-column {
+  grid-column: 4/5;
+}
+
+.toggle-read-status-column {
+  grid-column: 5/6;
+}
+
+.remove-book-column {
+  grid-column: 6/7;
+}
+
 .card {
-  min-width: 80vw;
-  height: 15rem;
-  display: grid;
-  grid-template-columns: ( 2fr 1fr 1fr);
-  grid-template-rows: (3, 1fr);
+  min-width: 20rem;
+  height: 30rem;
+  /* display: grid; */
+  /* grid-template-columns: ( 2fr 1fr 1fr);
+  grid-template-rows: (3, 1fr); */
   border: 0.25rem solid var(--purple);
 }
 
