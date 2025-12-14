@@ -8,13 +8,25 @@
     <script src="app.js" defer></script>
 </head>
 <body>
-    <div id="header">
-        <h1>My Library</h1>
-        <button type="button" id="new-book-button">New book</button>
+    <div id="app-container">
+        <div id="header">
+            <h1>My Library</h1>
+            <button type="button" id="new-book-button">New book</button>
+        </div>
+        
+        <div id="grid-container">
+            <!-- <div class="grid-row"> -->
+                <div class="grid-item author-column">Author</div>
+                <div class="grid-item title-column">Title</div>
+                <div class="grid-item pages-column">No of Pages</div>
+                <div class="grid-item ifRead-column">If read book</div>
+                <div class="grid-item toggle-read-status-column">Toggle if read</div>
+                <div class="grid-item remove-book-column">Remove book</div>
+            <!-- </div>  -->
+        </div>
     </div>
-    <div id="main-container"></div>
 
-    
+    <!-- MODAL POP UP -->
     <div id="modal-wrapper">
         <dialog id="modal" closeby="any">
             <form action="" method="dialog" id="book-form">
