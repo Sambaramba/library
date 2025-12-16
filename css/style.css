@@ -129,65 +129,26 @@ h1 {
   margin-top: 1%;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(2,2fr) repeat(4, 1fr);
-  /* grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); */
-  grid-template-rows: 4rem;
-  grid-auto-rows: 5rem;
-  overflow-y: auto;
-}
-
-.grid-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-left: 0.25rem solid var(--purple);
-  border-right: 0.25rem solid var(--purple);
-}
-
-.grid-header {
-  font-weight: var(--bold);
-  border-top: 0.25rem solid var(--purple);
-  border-bottom: 0.25rem solid var(--purple);
-  /* border: 0.25rem solid var(--purple); */
-  /* background-color: var(--green); */
-
-}
-
-div.grid-item + div.grid-item {
-  border-left: none;
-}
-
-.author-column {
-  grid-column: 1 / 2;
-}
-
-.title-column {
-  grid-column: 2/3;
-}
-
-.pages-column {
-  grid-column: 3/4;
-}
-
-.ifRead-column {
-  grid-column: 4/5;
-}
-
-.toggle-read-status-column {
-  grid-column: 5/6;
-}
-
-.remove-book-column {
-  grid-column: 6/7;
+  /* grid-template-columns: repeat(2,2fr) repeat(4, 1fr); */
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  /* grid-template-rows: 4rem; */
+  /* grid-auto-rows: 5rem; */
+  /* overflow-y: auto; */
 }
 
 .card {
-  min-width: 20rem;
+  /* min-width: 10rem; */
   height: 30rem;
-  /* display: grid; */
-  /* grid-template-columns: ( 2fr 1fr 1fr);
-  grid-template-rows: (3, 1fr); */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
   border: 0.25rem solid var(--purple);
+}
+
+.card :last-child {
+  margin-top: -1.5rem;
 }
 
 
