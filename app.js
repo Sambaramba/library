@@ -136,11 +136,17 @@ closeButton.addEventListener("keydown", (event) => {
 
 
 
-addBookToLibrary("Joesph Heller", "Catch22", 443, "No")
+
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
+addBookToLibrary("Joesph Heller", "Catch 22", 443, "No")
+
+addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "Y");
+
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+
+console.log(library);
 
 
 //loop through library
@@ -159,21 +165,22 @@ addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 //add each book property values to a div
 // append them to the card div in order
 
-function displayBooksOnPage(array) {
+// function displayBooksOnPage(array) {
        
-    array.forEach((book) => {
-        const newDiv = document.createElement('div');
-        newDiv.classList.add("card");
-        newDiv.textContent = `${book.author}${book.title}${book.pages}${book.ifRead}`;
-        console.log(book.author);
-        console.log(book.title);
-        console.log(book.pages);
-        console.log(book.ifRead);
-    })
+//     array.forEach((book) => {
+//         const cardDiv = document.createElement('div');
+//         cardDiv.classList.add("card");
+//         let cardChild = document.createElement('div').classList("cardChild");
+//         newDiv.textContent = `${book.author}${book.title}${book.pages}${book.ifRead}`;
+//         console.log(book.author);
+//         console.log(book.title);
+//         console.log(book.pages);
+//         console.log(book.ifRead);
+//     })
 
-}
+// }
 
-displayBooksOnPage(library);
+// displayBooksOnPage(library);
 
 // addBookButton.addEventListener("click",displayBookOnPage);
 
@@ -193,29 +200,61 @@ displayBooksOnPage(library);
 
 //function getBookCover() {}
 
+//function Capitalise() {}
+
+/*function makeValuesLowercase(array) {
+   let lowerCaseArray = []
+   for (const object of array) {
+     
+   }
+}
+*/
 
 //SORT BOOK ALPHABETICALLY
 
 //sort authors surnames alphabetically
 //sort first name/initials
 //do i keep as author or split into first/initials and last names?
-// function sortAlphabetically(array) {
-    // need to convert authors and titles to lowercase first
-    //need to loop through and modifying array
-    //use .toLowerCase() to convert both properties for each book to lower case
-    // const modifiedArray = array.map(function(book) {
-    //     console.log(book.author);
-    // })
-    // console.log(modifiedArray);
-    // array.sort((book1, book2) => { book1.author - book2.author ? book1.author : book2.author});
+// need to convert authors and titles to lowercase first
+//need to loop through and modifying array
+//use .toLowerCase() to convert both properties for each book to lower case
+//loop through array and sort authors alphabetically
+//maybe group authors together into seperate objects?
+//for authors with multiple books group then sort titles alphabetically
+
+
+function sortAlphabetically(array) {
     // console.log(array);
-    //loop through array and sort authors alphabetically
-    //maybe group authors together into seperate objects?
-    //for authors with multiple books group then sort titles alphabetically
+    //sort authors
+    array.sort((book1, book2) =>
+        book1.author.toLowerCase().localeCompare(book2.author.toLowerCase())
+    );
+    // console.log(array);
+    //then sort book titles if author has multiple
+    array.sort((a, b) => {
 
-// }
+        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
+            console.log(a.author);
+            console.log(b.author);
+            console.log("not the same");
+            return a.author ? 1 : -1;
+        }
+        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
+            return -1;
+        }
+        return 1;
+    })
 
-// sortAlphabetically(library);
+    console.log(array);
+    // if(book1.author.toLowerCase().localCompare(book2.author.toLowerCase());
+    // if(book1.author.toLowerCase() > book2.author.toLowerCase() === 0);
+    // console.log(array);
+
+};
+
+
+
+sortAlphabetically(library);
 
 
 
