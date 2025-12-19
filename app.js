@@ -26,7 +26,7 @@ function Book(author, title, pages, ifRead) {
         if (
             ifRead.toLowerCase() === "y" || 
             ifRead.toLowerCase() === "yes") {
-            return "y";
+            return "yes";
            }
         // if (ifRead.toLowerCase().startsWith("y")) {
         // return "y";
@@ -34,7 +34,7 @@ function Book(author, title, pages, ifRead) {
         else if (
             ifRead.toLowerCase() === "n" || 
             ifRead.toLowerCase() === "no") {
-            return "n";
+            return "no";
         }
         // else if (
         //     ifRead.toLowerCase().startsWith("n")) {
@@ -53,12 +53,13 @@ function Book(author, title, pages, ifRead) {
 //global variables for each book property
 //get formData input for each and store in variables
 //return anything?
-
+// const authorInput = document.querySelector("#authorInput");
 
 function getFormData(event) {
     event.preventDefault();
     const formData = new FormData(form);
     console.log(formData);
+    console.log(authorInput.value);
     let author = formData.get("author");
     let title = formData.get("title");
     let pages = formData.get("pages");
@@ -83,9 +84,18 @@ console.log(book1.id);
 
 function addBookToLibrary(author, title, pages, ifRead) {
     // let id = crypto.randomUUID();
+
+    //Code to stop adding duplicates
+    for (const element of library) {
+        if (title === element.title && author === element.author) {
+            console.log("book is already in library");
+            return
+        }
+    }
     let currentBook = new Book(author, title, pages, ifRead);
     library.push(currentBook);
     //make sure authors and titles are displayed correctly
+    
 
 }
 
