@@ -3,7 +3,8 @@ const form = document.querySelector("#book-form");
 const newBookButton = document.querySelector("#new-book-button");
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
-const addBookButton = document.querySelector("#add-book-button")
+const addBookButton = document.querySelector("#add-book-button");
+const cardContainer = document.querySelector("#card-container");
 
 const library = []
 
@@ -78,8 +79,8 @@ const book1 = new Book("Joesph Heller", "Catch22", 443, "No");
 console.log(book1.author);
 console.log(book1.title);
 console.log(book1.pages);
+console.log(book1.ifRead);
 console.log(book1.sayIfRead());
-console.log(book1.id);
 console.log(book1.id);
 
 function addBookToLibrary(author, title, pages, ifRead) {
@@ -89,6 +90,7 @@ function addBookToLibrary(author, title, pages, ifRead) {
     for (const element of library) {
         if (title === element.title && author === element.author) {
             console.log("book is already in library");
+            // alert("book is already in library");
             return
         }
     }
@@ -175,22 +177,79 @@ console.log(library);
 //add each book property values to a div
 // append them to the card div in order
 
-// function displayBooksOnPage(array) {
+function displayBooksOnPage(array) {
+
+    // let authorLabel = "Author:";
+    // let titleLabel = "Title:";
+    // let pagesLabel = "No of pages:";
+    // let ifReadLabel = "Have you read this book?";
        
-//     array.forEach((book) => {
-//         const cardDiv = document.createElement('div');
-//         cardDiv.classList.add("card");
-//         let cardChild = document.createElement('div').classList("cardChild");
-//         newDiv.textContent = `${book.author}${book.title}${book.pages}${book.ifRead}`;
-//         console.log(book.author);
-//         console.log(book.title);
-//         console.log(book.pages);
-//         console.log(book.ifRead);
-//     })
+    array.forEach((book) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.classList.add("card");
+        //does this link book to card?
+        cardDiv.id = `${book.id}`;
+        
+        const authorDisplayDiv = document.createElement('div')
+        authorDisplayDiv.classList.add("card-child");
+        const authorDisplayLabel = document.createElement('span');
+        authorDisplayLabel.textContent = `Author:`;
+        const authorDisplayValue = document.createElement('span');
+        authorDisplayValue.textContent = `${book.author}`;
+        authorDisplayDiv.appendChild(authorDisplayLabel);
+        authorDisplayDiv.appendChild(authorDisplayValue);
+        cardDiv.appendChild(authorDisplayDiv);
 
-// }
+        const titleDisplayDiv = document.createElement('div')
+        titleDisplayDiv.classList.add("card-child");
+        const titleDisplayLabel = document.createElement('span');
+        titleDisplayLabel.textContent = "Title:";
+        const titleDisplayValue = document.createElement('span');
+        titleDisplayValue.textContent = `${book.title}`;
+        titleDisplayDiv.appendChild(titleDisplayLabel);
+        titleDisplayDiv.appendChild(titleDisplayValue);
+        cardDiv.appendChild(titleDisplayDiv);
 
-// displayBooksOnPage(library);
+        const pagesDisplayDiv = document.createElement('div')
+        pagesDisplayDiv.classList.add("card-child");
+        const pagesDisplayLabel = document.createElement('span');
+        pagesDisplayLabel.textContent = "No of pages:";
+        const pagesDisplayValue = document.createElement('span');
+        pagesDisplayValue.textContent = `${book.pages}`;
+        pagesDisplayDiv.appendChild(pagesDisplayLabel);
+        pagesDisplayDiv.appendChild(pagesDisplayValue);
+        cardDiv.appendChild(pagesDisplayDiv);
+
+        const ifReadDisplayDiv = document.createElement('div')
+        ifReadDisplayDiv.classList.add("card-child");
+        const ifReadDisplayLabel = document.createElement('span');
+        ifReadDisplayLabel.textContent = "Have you read this book?";
+        const ifReadDisplayValue = document.createElement('span');
+        ifReadDisplayValue.textContent = `${book.ifRead}`;
+        ifReadDisplayDiv.appendChild(ifReadDisplayLabel);
+        ifReadDisplayDiv.appendChild(ifReadDisplayValue);
+        cardDiv.appendChild(ifReadDisplayDiv);
+
+        const changeReadStatusButton = document.createElement("button");
+        changeReadStatusButton.setAttribute("type", "button");
+        changeReadStatusButton.textContent = "Change Read Status";
+        cardDiv.appendChild(changeReadStatusButton);
+
+        const removeBookButton = document.createElement("button");
+        removeBookButton.setAttribute("type", "button");
+        removeBookButton.textContent = "Remove Book";
+        cardDiv.appendChild(removeBookButton);
+
+        cardContainer.appendChild(cardDiv);
+        // console.log(book.author);
+        // console.log(book.title);
+        // console.log(book.pages);
+        // console.log(book.ifRead);
+    })
+
+}
+
+displayBooksOnPage(library);
 
 // addBookButton.addEventListener("click",displayBookOnPage);
 
