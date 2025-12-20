@@ -51,6 +51,30 @@ function Book(author, title, pages, ifRead) {
 }
 
 
+function sortAlphabetically(array) {
+    //sort authors
+    array.sort((book1, book2) =>
+        book1.author.toLowerCase().localeCompare(book2.author.toLowerCase())
+    );
+    
+    //then sort book titles if author has multiple
+    array.sort((a, b) => {
+
+        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
+            console.log(a.author);
+            console.log(b.author);
+            console.log("not the same");
+            return a.author ? 1 : -1;
+        }
+        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
+            return -1;
+        }
+        return 1;
+    });
+    
+};
+
+
 //global variables for each book property
 //get formData input for each and store in variables
 //return anything?
@@ -73,15 +97,6 @@ function getFormData(event) {
 
 form.addEventListener("submit", getFormData);
 
-//do you us unigue id as instances name?
-const book1 = new Book("Joesph Heller", "Catch22", 443, "No");
-
-console.log(book1.author);
-console.log(book1.title);
-console.log(book1.pages);
-console.log(book1.ifRead);
-console.log(book1.sayIfRead());
-console.log(book1.id);
 
 function addBookToLibrary(author, title, pages, ifRead) {
     // let id = crypto.randomUUID();
@@ -97,8 +112,10 @@ function addBookToLibrary(author, title, pages, ifRead) {
     let currentBook = new Book(author, title, pages, ifRead);
     library.push(currentBook);
     //make sure authors and titles are displayed correctly
-    
 
+    //sort books in order;
+    sortAlphabetically(library);
+    return
 }
 
 
@@ -147,9 +164,6 @@ closeButton.addEventListener("keydown", (event) => {
 
 
 
-
-
-
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
 addBookToLibrary("Joesph Heller", "Catch 22", 443, "No")
@@ -157,8 +171,6 @@ addBookToLibrary("Joesph Heller", "Catch 22", 443, "No")
 addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "Y");
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
-
-console.log(library);
 
 
 //loop through library
@@ -168,14 +180,6 @@ console.log(library);
 //call getBookCover() to get book cover and display in first column
 // display other name and values in rest of grid
 //add to #main-container;
-
-
-
-//for each book
-//add card div
-//append to main-container
-//add each book property values to a div
-// append them to the card div in order
 
 function displayBooksOnPage(array) {
 
@@ -241,10 +245,6 @@ function displayBooksOnPage(array) {
         cardDiv.appendChild(removeBookButton);
 
         cardContainer.appendChild(cardDiv);
-        // console.log(book.author);
-        // console.log(book.title);
-        // console.log(book.pages);
-        // console.log(book.ifRead);
     })
 
 }
@@ -292,38 +292,11 @@ displayBooksOnPage(library);
 //for authors with multiple books group then sort titles alphabetically
 
 
-function sortAlphabetically(array) {
-    // console.log(array);
-    //sort authors
-    array.sort((book1, book2) =>
-        book1.author.toLowerCase().localeCompare(book2.author.toLowerCase())
-    );
-    // console.log(array);
-    //then sort book titles if author has multiple
-    array.sort((a, b) => {
-
-        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
-            console.log(a.author);
-            console.log(b.author);
-            console.log("not the same");
-            return a.author ? 1 : -1;
-        }
-        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
-            return -1;
-        }
-        return 1;
-    })
-
-    console.log(array);
-    // if(book1.author.toLowerCase().localCompare(book2.author.toLowerCase());
-    // if(book1.author.toLowerCase() > book2.author.toLowerCase() === 0);
-    // console.log(array);
-
-};
 
 
 
-sortAlphabetically(library);
+
+
 
 
 
