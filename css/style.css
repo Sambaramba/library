@@ -169,9 +169,12 @@ h1 {
 
 #modal {
   border-radius: 5px;
-  padding: 30px;
-  min-width: 90%;
-  position: relative;
+  padding: 2rem;
+  padding-top: 3rem;
+  /* max-width: 90vw; */
+  width: clamp(30rem, 85vw, 60rem);
+  min-height: 23rem;
+  /* position: relative; */
 }
 
 dialog::backdrop {
@@ -182,7 +185,7 @@ form {
   display: flex;
   /* flex-wrap: wrap; */
   flex-direction: column;
-  gap: 10px;
+  gap: 1.25rem;
   max-width: 95%;
 }
 
@@ -231,7 +234,7 @@ input[type="radio"] {
   position: relative;
 }
 
-input[type="radio"]:before{
+input[type="radio"]::before{
   content: "";
   position: absolute;
   top: 2px;
@@ -244,7 +247,7 @@ input[type="radio"]:before{
   box-shadow: inset 1em 1em rebeccapurple;
 }
 
-input[type="radio"]:checked:before {
+input[type="radio"]:checked::before {
   transform: scale(1);
 }
 
@@ -258,7 +261,7 @@ input[type="radio"]:focus {
 }
 
 form > button {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   width: 25%;
   align-self: center;
   border-radius: 1.5rem;
