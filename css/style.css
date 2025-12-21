@@ -180,20 +180,35 @@ dialog::backdrop {
 
 form {
   display: flex;
+  /* flex-wrap: wrap; */
   flex-direction: column;
   gap: 10px;
   max-width: 95%;
 }
 
-form > div {
+form > div,
+form > div:last-of-type :first-child {
   display: flex;
   flex-direction: column;
   
 }
 
-input:not([type=text]),
+input:not([type="text"]),
 form > div:last-of-type > :last-child {
   width: 10rem;
+}
+
+form > div:last-of-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+fieldset {
+  border: none;
+}
+
+input[type="radio"] {
+
 }
 
 form > button {
