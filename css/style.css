@@ -59,6 +59,7 @@ h1, h2, h3, h4, h5, h6 {
 
 :root {
   /*custom colors*/
+  --blue: hsl(210, 95%, 55%);
   --green: rgb(79, 251, 174);
   --orange: hsl(32, 95%, 55%);
   --purple: hsl(257, 97%, 71%);
@@ -244,7 +245,7 @@ input[type="radio"]::before{
   border-radius: 50%;
   transform: scale(0);
   transition: 120ms transform ease-in-out;
-  box-shadow: inset 1em 1em rebeccapurple;
+  box-shadow: inset 1em 1em var(--blue);
 }
 
 input[type="radio"]:checked::before {
@@ -257,7 +258,7 @@ input[type="radio"]:focus {
 }
 
 .radio-button:focus-within {
-  color: rebeccapurple;
+  color: var(--blue);
 }
 
 form > button {
