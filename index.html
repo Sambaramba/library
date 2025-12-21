@@ -31,12 +31,22 @@
                     <input type="text"id="titleInput" name="title" required>
                 </div>
                 <div>
-                    <label for="pagesInput">How many pages does the book have?</label>
-                    <input type="number" id="pagesInput" name="pages" min="0" required>
-                </div>
-                <div>
-                    <label for="ifReadInput">Have you read it?</label>
-                    <input type="text" id="ifReadInput" name="ifRead" pattern="^([yY]|[nN]|[yY][eE][sS]|[nN][oO])$" required placeholder="Y/N, Yes/No">
+                    <div>
+                        <label for="pagesInput">How many pages does the book have?</label>
+                        <input type="number" id="pagesInput" name="pages" min="0" required>
+                    </div>
+                    <div>
+                        <fieldset>
+                            <legend>Have you read it?</legend>
+                            <span id="radio-container">
+                                <label for="ifReadYes">Yes</label>
+                                <input type="radio" id="ifReadYes" name="ifRead" value="yes" checked required>
+
+                                <label for="ifReadNo">No</label>
+                                <input type="radio" id="ifReadNo" name="ifRead" value="no" required>
+                            </span>
+                        </fieldset>
+                    </div>
                 </div>
                 <button type="submit" id="add-book-button">add book</button>
             </form>
