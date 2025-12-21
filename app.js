@@ -1,10 +1,17 @@
 
 const form = document.querySelector("#book-form");
 const newBookButton = document.querySelector("#new-book-button");
+//add focus on new button on page load.
+newBookButton.focus();
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
+
+let authorValue = undefined;
+let titleValue = undefined;
+let pagesValue = undefined;
+let ifReadValue = undefined;
 
 const library = []
 
@@ -80,19 +87,15 @@ function sortAlphabetically(array) {
 //return anything?
 // const authorInput = document.querySelector("#authorInput");
 
+
 function getFormData(event) {
     event.preventDefault();
     const formData = new FormData(form);
-    console.log(formData);
-    console.log(authorInput.value);
-    let author = formData.get("author");
-    let title = formData.get("title");
-    let pages = formData.get("pages");
-    let ifRead = formData.get("ifRead");
-    console.log(author);
-    console.log(title);
-    console.log(pages);
-    console.log(ifRead);
+    authorValue = formData.get("author");
+    titleValue = formData.get("title");
+    pagesValue = formData.get("pages");
+    ifReadValue = formData.get("ifRead");
+    return
 }
 
 form.addEventListener("submit", getFormData);
@@ -117,11 +120,6 @@ function addBookToLibrary(author, title, pages, ifRead) {
     sortAlphabetically(library);
     return
 }
-
-
-
-//add focus on new button on page load.
-newBookButton.focus();
 
 function openCheck(modal) {
   if (modal.open) {
@@ -269,15 +267,12 @@ displayBooksOnPage(library);
 
 //function getBookCover() {}
 
+//do capitalise when adding book to library or in get form data
+//that way can do on author and title string values in their variables
+
 //function Capitalise() {}
 
-/*function makeValuesLowercase(array) {
-   let lowerCaseArray = []
-   for (const object of array) {
-     
-   }
-}
-*/
+
 
 //SORT BOOK ALPHABETICALLY
 
@@ -290,12 +285,6 @@ displayBooksOnPage(library);
 //loop through array and sort authors alphabetically
 //maybe group authors together into seperate objects?
 //for authors with multiple books group then sort titles alphabetically
-
-
-
-
-
-
 
 
 
