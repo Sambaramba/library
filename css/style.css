@@ -210,7 +210,7 @@ fieldset {
 
 #radio-container {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: 7rem auto;
   grid-template-rows: 1.5rem;
   align-content: center;
   max-width: 30rem;
