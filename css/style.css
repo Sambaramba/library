@@ -192,9 +192,7 @@ form > div:last-of-type :first-child {
   flex-direction: column;
   
 }
-
-input:not([type="text"]),
-form > div:last-of-type > :last-child {
+[type="number"] {
   width: 10rem;
 }
 
@@ -207,9 +205,32 @@ fieldset {
   border: none;
 }
 
-input[type="radio"] {
-
+#radio-container {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 1.5rem;
+  align-content: center;
+  max-width: 30rem;
 }
+
+.radio-button {
+  display: flex;
+}
+
+/* input[type="radio"] {
+  appearance: none;
+  position: relative;
+} */
+
+/* .radio-button:before {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  color: rebeccapurple;
+  width: 0.25rem;
+  border-radius: 50%;
+} */
 
 form > button {
   margin-top: 2rem;
@@ -220,7 +241,7 @@ form > button {
   background-color: var(--orange);
 }
 
-#modal > :last-child {
+#close-button {
   position: absolute;
   top: 15px;
   right: 15px;
