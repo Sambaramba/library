@@ -38,13 +38,16 @@
                     <div>
                         <fieldset>
                             <legend>Have you read it?</legend>
-                            <span id="radio-container">
-                                <label for="ifReadYes">Yes</label>
-                                <input type="radio" id="ifReadYes" name="ifRead" value="yes" checked required>
-
-                                <label for="ifReadNo">No</label>
-                                <input type="radio" id="ifReadNo" name="ifRead" value="no" required>
-                            </span>
+                            <div id="radio-container">
+                                <label class="radio-button" for="ifReadYes">
+                                    Yes
+                                    <input type="radio" id="ifReadYes" name="ifRead" value="yes" checked required>
+                                </label>
+                                <label class="radio-button" for="ifReadNo">
+                                    No
+                                    <input type="radio" id="ifReadNo" name="ifRead" value="no" required>
+                                </label>
+                            </div>
                         </fieldset>
                     </div>
                 </div>
