@@ -8,10 +8,10 @@ const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
-let authorValue = undefined;
-let titleValue = undefined;
-let pagesValue = undefined;
-let ifReadValue = undefined;
+// let authorValue = undefined;
+// let titleValue = undefined;
+// let pagesValue = undefined;
+// let ifReadValue = undefined;
 
 const library = []
 
@@ -58,68 +58,6 @@ function Book(author, title, pages, ifRead) {
 }
 
 
-function sortAlphabetically(array) {
-    //sort authors
-    array.sort((book1, book2) =>
-        book1.author.toLowerCase().localeCompare(book2.author.toLowerCase())
-    );
-    
-    //then sort book titles if author has multiple
-    array.sort((a, b) => {
-
-        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
-            console.log(a.author);
-            console.log(b.author);
-            console.log("not the same");
-            return a.author ? 1 : -1;
-        }
-        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
-            return -1;
-        }
-        return 1;
-    });
-    
-};
-
-
-//global variables for each book property
-//get formData input for each and store in variables
-//return anything?
-// const authorInput = document.querySelector("#authorInput");
-
-
-function getFormData(event) {
-    event.preventDefault();
-    const formData = new FormData(form);
-    authorValue = formData.get("author");
-    titleValue = formData.get("title");
-    pagesValue = formData.get("pages");
-    ifReadValue = formData.get("ifRead");
-    return
-}
-
-form.addEventListener("submit", getFormData);
-
-
-function addBookToLibrary(author, title, pages, ifRead) {
-    // let id = crypto.randomUUID();
-
-    //Code to stop adding duplicates
-    for (const element of library) {
-        if (title === element.title && author === element.author) {
-            console.log("book is already in library");
-            // alert("book is already in library");
-            return
-        }
-    }
-    let currentBook = new Book(author, title, pages, ifRead);
-    library.push(currentBook);
-    //make sure authors and titles are displayed correctly
-
-    //sort books in order;
-    sortAlphabetically(library);
-    return
-}
 
 function openCheck(modal) {
   if (modal.open) {
@@ -160,15 +98,95 @@ closeButton.addEventListener("keydown", (event) => {
 
 
 
+//global variables for each book property
+//get formData input for each and store in variables
+//return anything?
+// const authorInput = document.querySelector("#authorInput");
+// Use capitalise function on all string variables
+
+function getFormData(event) {
+    event.preventDefault();
+    const formData = new FormData(form);
+    authorValue = formData.get("author");
+    titleValue = formData.get("title");
+    pagesValue = formData.get("pages");
+    console.log(typeof pagesValue);
+    ifReadValue = formData.get("ifRead");
+    console.log(authorValue);
+    console.log(titleValue);
+    console.log(pagesValue);
+    console.log(ifReadValue);
+    return
+}
+
+function sortAlphabetically(array) {
+    //sort authors
+    // console.log(array.book.author);
+    array.sort((a, b) =>
+        // console.log(typeof a);
+        a.author.toLowerCase().localeCompare(b.author.toLowerCase())
+    );
+    
+    //then sort book titles if author has multiple
+    array.sort((a, b) => {
+
+        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
+            console.log(a.author);
+            console.log(b.author);
+            console.log("not the same");
+            return a.author ? 1 : -1;
+        }
+        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
+            return -1;
+        }
+        return 1;
+    });
+    console.log(library);
+    return array
+    
+};
+
+
+function addBookToLibrary(author, title, pages, ifRead) {
+    // let id = crypto.randomUUID();
+
+    //Code to stop adding duplicates
+    for (const element of library) {
+        if (title === element.title && author === element.author) {
+            console.log("book is already in library");
+            // alert("book is already in library");
+            return "is duplicate"
+        }
+    }
+    let currentBook = new Book(author, title, pages, ifRead);
+
+    library.push(currentBook);
+    console.log(library);
+    //return books sorted alphabetically;
+    //below function breaks code when called here
+    // sortAlphabetically(library);
+
+    // authorValue = undefined;
+    // titleValue = undefined;
+    // pagesValue = undefined;
+    // ifReadValue = undefined;
+    //make sure authors and titles are displayed correctly
+    
+    return
+}
+
+
 
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
-addBookToLibrary("Joesph Heller", "Catch 22", 443, "No")
+addBookToLibrary("Joesph Heller", "Catch 22", 443, "No", library)
 
 addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "Y");
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+
+sortAlphabetically(library);
 
 
 //loop through library
@@ -179,7 +197,11 @@ addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 // display other name and values in rest of grid
 //add to #main-container;
 
+
+
 function displayBooksOnPage(array) {
+    
+    // sortAlphabetically(array);
 
     // let authorLabel = "Author:";
     // let titleLabel = "Title:";
@@ -247,9 +269,46 @@ function displayBooksOnPage(array) {
 
 }
 
-displayBooksOnPage(library);
 
-// addBookButton.addEventListener("click",displayBookOnPage);
+
+// addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+// sortAlphabetically(library);
+
+
+//do i want event for parameter?
+//or can i add both?;
+// displayBooksOnPage(library);
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    let authorValue = formData.get("author");
+    let titleValue = formData.get("title");
+    let pagesValue = formData.get("pages");
+    let ifReadValue = formData.get("ifRead");
+    
+    addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+    sortAlphabetically(library);
+    displayBooksOnPage(library);
+    modal.close();
+    openCheck(modal);
+});
+
+// addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+
+// addBookButton.addEventListener("click",addBookToLibrary);
+// addBookButton.addEventListener("click",sortAlphabetically);
+// form.addEventListener("submit", getFormData);
+// addBookButton.addEventListener("click",(event) => {
+//     // event.preventDefault;
+//     addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+//     sortAlphabetically(library);
+//     displayBooksOnPage(library);
+// });
+
+// addBookButton.addEventListener("click", displayBooksOnPage);
+
+
 
 
 // function removeBookFromLibrary(){};
