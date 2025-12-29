@@ -295,6 +295,8 @@ form.addEventListener("submit", (e) => {
     //need to exit out if book already in library;
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
+    cardContainer.innerHTML = "";
+    // removeBooksFromPage(library);
     addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
@@ -318,7 +320,15 @@ form.addEventListener("submit", (e) => {
 // addBookButton.addEventListener("click", displayBooksOnPage);
 
 
+function removeBooksFromPage() {
 
+    const booksToRemove = document.querySelectorAll('#card-container > *');
+    booksToRemove.forEach(book => {
+        console.log(book);
+        book.remove()}
+    );
+    
+}
 
 // function removeBookFromLibrary(){};
 
