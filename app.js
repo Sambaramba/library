@@ -8,6 +8,10 @@ const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
+let authorInput = document.querySelector("#author-input");
+let titleInput = document.querySelector("#title-input");
+let pagesInput = document.querySelector("#pages-input");
+
 // let authorValue = undefined;
 // let titleValue = undefined;
 // let pagesValue = undefined;
@@ -166,9 +170,9 @@ function addBookToLibrary(author, title, pages, ifRead) {
     //below function breaks code when called here
     // sortAlphabetically(library);
 
-    // authorValue = undefined;
-    // titleValue = undefined;
-    // pagesValue = undefined;
+    authorInput = undefined;
+    titleInput = undefined;
+    pagesInput = undefined;
     // ifReadValue = undefined;
     //make sure authors and titles are displayed correctly
     
@@ -212,6 +216,8 @@ function displayBooksOnPage(array) {
         const cardDiv = document.createElement('div');
         cardDiv.classList.add("card");
         //does this link book to card?
+        //yes it does
+        //check its id against library and exit out if duplicate
         cardDiv.id = `${book.id}`;
         
         const authorDisplayDiv = document.createElement('div')
@@ -285,9 +291,12 @@ form.addEventListener("submit", (e) => {
     let authorValue = formData.get("author");
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
-    let ifReadValue = formData.get("ifRead");
-    
+    let ifReadValue = formData.get("if-read");
+    //need to exit out if book already in library;
+    //need to remove all displayed books or sort and add new book
+    //need to clear form inputs.
     addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+    form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
     modal.close();
