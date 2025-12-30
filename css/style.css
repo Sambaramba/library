@@ -93,7 +93,8 @@ body {
   display: flex;
   align-items: center;
   /* justify-content: space-evenly; */
-  height: 15vh;
+  height: clamp(3rem, 23vh, 8rem);
+  /* min-height: 15vh; */
   /* width: 97%; */
   /* margin: 1rem auto; */
   background-color: var(--green);
