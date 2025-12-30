@@ -114,12 +114,12 @@ function getFormData(event) {
     authorValue = formData.get("author");
     titleValue = formData.get("title");
     pagesValue = formData.get("pages");
-    console.log(typeof pagesValue);
+    // console.log(typeof pagesValue);
     ifReadValue = formData.get("ifRead");
-    console.log(authorValue);
-    console.log(titleValue);
-    console.log(pagesValue);
-    console.log(ifReadValue);
+    // console.log(authorValue);
+    // console.log(titleValue);
+    // console.log(pagesValue);
+    // console.log(ifReadValue);
     return
 }
 
@@ -135,8 +135,8 @@ function sortAlphabetically(array) {
     array.sort((a, b) => {
 
         if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
-            console.log(a.author);
-            console.log(b.author);
+            // console.log(a.author);
+            // console.log(b.author);
             console.log("not the same");
             return a.author ? 1 : -1;
         }
@@ -145,7 +145,7 @@ function sortAlphabetically(array) {
         }
         return 1;
     });
-    console.log(library);
+    // console.log(library);
     return array
     
 };
@@ -165,7 +165,7 @@ function addBookToLibrary(author, title, pages, ifRead) {
     let currentBook = new Book(author, title, pages, ifRead);
 
     library.push(currentBook);
-    console.log(library);
+    // console.log(library);
     //return books sorted alphabetically;
     //below function breaks code when called here
     // sortAlphabetically(library);
@@ -262,11 +262,13 @@ function displayBooksOnPage(array) {
 
         const changeReadStatusButton = document.createElement("button");
         changeReadStatusButton.setAttribute("type", "button");
+        changeReadStatusButton.classList.add(`${book.id}`);
         changeReadStatusButton.textContent = "Change Read Status";
         cardDiv.appendChild(changeReadStatusButton);
 
         const removeBookButton = document.createElement("button");
         removeBookButton.setAttribute("type", "button");
+        removeBookButton.classList.add("remove-book-button", `${book.id}`);
         removeBookButton.textContent = "Remove Book";
         cardDiv.appendChild(removeBookButton);
 
@@ -275,15 +277,6 @@ function displayBooksOnPage(array) {
 
 }
 
-
-
-// addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
-// sortAlphabetically(library);
-
-
-//do i want event for parameter?
-//or can i add both?;
-// displayBooksOnPage(library);
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -296,7 +289,6 @@ form.addEventListener("submit", (e) => {
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
     cardContainer.innerHTML = "";
-    // removeBooksFromPage(library);
     addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
@@ -320,17 +312,53 @@ form.addEventListener("submit", (e) => {
 // addBookButton.addEventListener("click", displayBooksOnPage);
 
 
-function removeBooksFromPage() {
+// function removeBooksFromPage() {
 
-    const booksToRemove = document.querySelectorAll('#card-container > *');
-    booksToRemove.forEach(book => {
-        console.log(book);
-        book.remove()}
-    );
+//     const booksToRemove = document.querySelectorAll('#card-container > *');
+//     booksToRemove.forEach(book => {
+//         console.log(book);
+//         book.remove()}
+//     );
     
-}
+// }
 
-// function removeBookFromLibrary(){};
+//add event listener to all remove book buttons
+//convert to array
+//find how to get unique id from book on page
+//check related id with all books in library
+//when got match remove
+//think .filter would be best
+//then clear page,sort and display library on page
+
+let removeBookButtons = document.querySelectorAll(".remove-book-button");
+const bookCards = document.querySelectorAll(".card");
+console.log(bookCards);
+//adding multiple events with for each doesn't work
+// bookCards.forEach((book) => {
+//     console.log(book);
+//     book.addEventListener("click", removeBookFromLibrary);
+// });
+cardContainer.addEventListener("click", removeBookFromLibrary);
+
+// for (let book of removeBookButtons) {
+//     console.log(book);
+// }
+
+// removeBookButtons.forEach((book) => {
+//     book.addEventListener("click", (event) => {
+//         console.log(event);
+//         console.log(event.target);
+//     });
+// })
+
+function removeBookFromLibrary(event){
+    let target = event.target;
+    let card = target
+    console.log(target.id);
+    console.log(event);
+    console.log(event.target);
+
+};
 
 // function toogleReadStatus() {};
 
