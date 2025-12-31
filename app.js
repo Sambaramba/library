@@ -17,7 +17,7 @@ let pagesInput = document.querySelector("#pages-input");
 // let pagesValue = undefined;
 // let ifReadValue = undefined;
 
-const library = []
+let library = []
 
 function Book(author, title, pages, ifRead) {
 
@@ -337,11 +337,20 @@ let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
 const bookCards = document.querySelectorAll(".card");
 console.log(bookCards);
 //adding multiple events with for each doesn't work
-bookCards.forEach((book) => {
-    console.log(book);
-    book.addEventListener("click", removeBookFromLibrary);
+// bookCards.forEach((book) => {
+//     console.log(book);
+//     book.addEventListener("click", removeBookFromLibrary);
+//     // book.addEventListener("keydown", removeBookFromLibrary);
+// });
+
+
+//could you add when creating remove button and select once?
+removeBookButtons.forEach((button) => {
+    console.log(button);
+    button.addEventListener("click", removeBookFromLibrary);
+    // button.addEventListener("keydown", removeBookFromLibrary);
 });
-cardContainer.addEventListener("click", removeBookFromLibrary);
+// cardContainer.addEventListener("click", removeBookFromLibrary);
 
 // for (let book of removeBookButtons) {
 //     console.log(book);
@@ -357,11 +366,27 @@ cardContainer.addEventListener("click", removeBookFromLibrary);
 function removeBookFromLibrary(event){
     event.stopPropagation();
     let target = event.target;
-    let card = target
+    // let card = target
     // console.log(target.class);
-    console.log(event);
-    console.log(target);
-    console.log(target.getAttribute("class"));
+    // for (let book of library) {
+    //     console.log(book.id);
+    // }
+    // console.log(event);
+    // console.log(target);
+    // let buttonName = target.textContent;
+    let bookId = target.getAttribute("class").slice(3);
+    // console.log(bookId);
+    // if(buttonName === "Remove Book") {
+    //     console.log("Got right one");
+    //     library = library.filter((book) => book.id !== bookId);
+    //     console.log(library);
+    // }
+
+    library = library.filter((book) => book.id !== bookId);
+    console.log(library);
+    return library;
+
+    // console.log(target.getAttribute("class"));
 
 };
 
