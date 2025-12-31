@@ -218,7 +218,7 @@ function displayBooksOnPage(array) {
         //does this link book to card?
         //yes it does
         //check its id against library and exit out if duplicate
-        cardDiv.id = `${book.id}`;
+        cardDiv.id = `id-${book.id}`;
         
         const authorDisplayDiv = document.createElement('div')
         authorDisplayDiv.classList.add("card-child-div");
@@ -262,13 +262,14 @@ function displayBooksOnPage(array) {
 
         const changeReadStatusButton = document.createElement("button");
         changeReadStatusButton.setAttribute("type", "button");
-        changeReadStatusButton.classList.add(`${book.id}`);
+        changeReadStatusButton.classList.add(`id-${book.id}`);
         changeReadStatusButton.textContent = "Change Read Status";
         cardDiv.appendChild(changeReadStatusButton);
 
         const removeBookButton = document.createElement("button");
         removeBookButton.setAttribute("type", "button");
-        removeBookButton.classList.add("remove-book-button", `${book.id}`);
+        removeBookButton.classList.add(`id-${book.id}`);
+        //"remove-book-button",
         removeBookButton.textContent = "Remove Book";
         cardDiv.appendChild(removeBookButton);
 
@@ -276,6 +277,8 @@ function displayBooksOnPage(array) {
     })
 
 }
+
+displayBooksOnPage(library);
 
 
 form.addEventListener("submit", (e) => {
@@ -330,14 +333,14 @@ form.addEventListener("submit", (e) => {
 //think .filter would be best
 //then clear page,sort and display library on page
 
-let removeBookButtons = document.querySelectorAll(".remove-book-button");
+let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
 const bookCards = document.querySelectorAll(".card");
 console.log(bookCards);
 //adding multiple events with for each doesn't work
-// bookCards.forEach((book) => {
-//     console.log(book);
-//     book.addEventListener("click", removeBookFromLibrary);
-// });
+bookCards.forEach((book) => {
+    console.log(book);
+    book.addEventListener("click", removeBookFromLibrary);
+});
 cardContainer.addEventListener("click", removeBookFromLibrary);
 
 // for (let book of removeBookButtons) {
@@ -352,11 +355,13 @@ cardContainer.addEventListener("click", removeBookFromLibrary);
 // })
 
 function removeBookFromLibrary(event){
+    event.stopPropagation();
     let target = event.target;
     let card = target
-    console.log(target.id);
+    // console.log(target.class);
     console.log(event);
-    console.log(event.target);
+    console.log(target);
+    console.log(target.getAttribute("class"));
 
 };
 
