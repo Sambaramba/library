@@ -264,7 +264,7 @@ function displayBooksOnPage(array) {
         changeReadStatusButton.setAttribute("type", "button");
         changeReadStatusButton.classList.add(`id-${book.id}`);
         changeReadStatusButton.textContent = "Change Read Status";
-        // changeReadStatusButton.addEventListener("click", changeReadStatus);
+        changeReadStatusButton.addEventListener("click", changeReadStatus);
         cardDiv.appendChild(changeReadStatusButton);
 
         const removeBookButton = document.createElement("button");
@@ -387,7 +387,21 @@ function removeBook(event){
 
 };
 
-function changeReadStatus() {};
+function changeReadStatus(event) {
+    event.stopPropagation();
+    let target = event.target;
+    console.log(target);
+    
+    //clean start so matches id property in prototype
+    let bookId = target.getAttribute("class").slice(3);
+    console.log(bookId);
+    for (let book of library) {
+        if(book.id === bookId) {
+            console.log(book.title);
+            console.log("We have a match");
+        }
+    }
+};
 
 
 
@@ -402,10 +416,26 @@ function changeReadStatus() {};
 
 //do capitalise when adding book to library or in get form data
 //that way can do on author and title string values in their variables
+//can do in form data func?
 
-//function Capitalise() {}
+function capitaliseString(string) {
+    console.log(typeof string);
+    if(typeof string !== "string") {
+        // console.log("not a string");
+        return "not a string"
+    }
+    if(string.length === 1) {
+        return string.toUpperCase();
+    }
 
+    let firstLetter = string.slice(0,1).toUpperCase();
+    let restOfWord = string.slice(1).toLowerCase();
+    let capitalisedWord = firstLetter + restOfWord;
+    // console.log(capitalisedWord);
+    return capitalisedWord;
+}
 
+console.log(capitaliseString(45));
 
 //SORT BOOK ALPHABETICALLY
 
