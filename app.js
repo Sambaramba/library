@@ -30,7 +30,7 @@ function Book(author, title, pages, ifRead) {
     //Does id stay the same?
     this.id = crypto.randomUUID();
     this.ifRead = ifRead;
-    this.sayIfRead = function() {
+    this.sayIfRead = function sayIfRead() {
         if (typeof ifRead !== "string") {
             console.log(`${typeof ifRead} is not a string`);
             return;
@@ -171,6 +171,9 @@ function addBookToLibrary(author, title, pages, ifRead) {
         }
     }
     let currentBook = new Book(author, title, pages, ifRead);
+    //Display Value Correctly
+    // console.log(typeof currentBook.pages);
+    currentBook.ifRead = currentBook.sayIfRead();
 
     library.push(currentBook);
     // console.log(library);
