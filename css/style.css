@@ -147,6 +147,8 @@ h1 {
   align-items: center;
   justify-content: space-evenly;
   border: 0.25rem solid var(--purple);
+  padding: 0 1.5rem;
+  text-align: center;
 }
 
 .card :last-child {
