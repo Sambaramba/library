@@ -56,9 +56,22 @@ function Book(author, title, pages, ifRead) {
         return "incorrect ifRead value";
         }
 
-    // this.toggleIfRead = function(this.sayIfRead(ifRead)) {
-
-    //     }
+    this.toggleIfRead = function() {
+        if(ifRead.toLowerCase() === "yes") {
+            console.log("ifRead = yes")
+            ifRead = "No"
+            console.log(ifRead);
+            return ifRead
+        } else if (ifRead.toLowerCase() === "no") {
+            console.log("ifRead = no")
+            ifRead = "Yes";
+            console.log(ifRead);
+            return ifRead
+        }
+        else
+            return "error: incorrect ifRead value";
+        }
+        
 }
 
 
@@ -186,7 +199,7 @@ addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
 addBookToLibrary("Joesph Heller", "Catch 22", 443, "No", library)
 
-addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "Y");
+addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "YES");
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
@@ -218,7 +231,7 @@ function displayBooksOnPage(array) {
         //does this link book to card?
         //yes it does
         //check its id against library and exit out if duplicate
-        cardDiv.id = `${book.id}`;
+        cardDiv.id = `id-${book.id}`;
         
         const authorDisplayDiv = document.createElement('div')
         authorDisplayDiv.classList.add("card-child-div");
@@ -264,7 +277,7 @@ function displayBooksOnPage(array) {
         changeReadStatusButton.setAttribute("type", "button");
         changeReadStatusButton.classList.add(`id-${book.id}`);
         changeReadStatusButton.textContent = "Change Read Status";
-        changeReadStatusButton.addEventListener("click", changeReadStatus);
+        changeReadStatusButton.addEventListener("click", changeIfReadBook);
         cardDiv.appendChild(changeReadStatusButton);
 
         const removeBookButton = document.createElement("button");
@@ -387,16 +400,25 @@ function removeBook(event){
 
 };
 
-function changeReadStatus(event) {
+//need to link the ifRead span textContent to books ifRead property value
+function changeIfReadBook(event) {
+    console.log(event);
     event.stopPropagation();
     let target = event.target;
     console.log(target);
     
     //clean start so matches id property in prototype
-    let bookId = target.getAttribute("class").slice(3);
+    let bookId = target.getAttribute("class");
+    let cleanedBookId = bookId.slice(3);
+    // console.log(ifReadValue);
     console.log(bookId);
+    let ifReadValue = document.querySelector(`#${bookId} > div:last-of-type > span:last-child`);
+    console.log(ifReadValue.textContent);
     for (let book of library) {
-        if(book.id === bookId) {
+        if(book.id === cleanedBookId) {
+            // book.toggleIfRead();
+            ifReadValue.textContent = book.toggleIfRead();
+            console.log(book.ifRead);
             console.log(book.title);
             console.log("We have a match");
         }
