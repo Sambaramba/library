@@ -131,6 +131,9 @@ function getFormData(event) {
     return
 }
 
+//add first and last name inputs so cansort  properly?
+//last name, then first name then title
+//do i need localCompare?
 function sortAlphabetically(array) {
     //sort authors
     // console.log(array.book.author);
@@ -141,14 +144,17 @@ function sortAlphabetically(array) {
     
     //then sort book titles if author has multiple
     array.sort((a, b) => {
-
-        if(a.author.toLowerCase().localeCompare(b.author.toLowerCase()) !== 0) {
+        const authorA = a.author.toLowerCase();
+        const authorB = b.author.toLowerCase();
+        const titleA = a.title.toLowerCase();
+        const titleB = b.title.toLowerCase();
+        if(authorA.localeCompare(authorB) !== 0) {
             // console.log(a.author);
             // console.log(b.author);
             console.log("not the same");
-            return a.author ? 1 : -1;
+            return authorA ? 1 : -1;
         }
-        else if (a.title.toLowerCase().localeCompare(b.title.toLowerCase()) < 0) {
+        else if (titleA.localeCompare(titleB) < 0) {
             return -1;
         }
         return 1;
@@ -184,7 +190,6 @@ function addBookToLibrary(author, title, pages, ifRead) {
     authorInput = undefined;
     titleInput = undefined;
     pagesInput = undefined;
-    // ifReadValue = undefined;
     //make sure authors and titles are displayed correctly
     
     return
@@ -442,6 +447,9 @@ function capitaliseString(string) {
     if(string.length === 1) {
         return string.toUpperCase();
     }
+
+    let wordsArray = string.split(" ");
+
 
     let firstLetter = string.slice(0,1).toUpperCase();
     let restOfWord = string.slice(1).toLowerCase();
