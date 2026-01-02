@@ -387,10 +387,11 @@ function removeBook(event){
     let target = event.target;
     
     //clean start so matches id property in prototype
-    let bookId = target.getAttribute("class").slice(3);
+    let bookId = target.getAttribute("class")
+    let cleanedBookId = bookId.slice(3);
     
     //remove book from library
-    library = library.filter((book) => book.id !== bookId);
+    library = library.filter((book) => book.id !== cleanedBookId);
     
     //find card id for book and remove
     let bookToRemove = document.getElementById(bookId);
