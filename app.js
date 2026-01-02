@@ -38,31 +38,26 @@ function Book(author, title, pages, ifRead) {
         if (
             ifRead.toLowerCase() === "y" || 
             ifRead.toLowerCase() === "yes") {
-            return "yes";
+            return "Yes";
            }
-        // if (ifRead.toLowerCase().startsWith("y")) {
-        // return "y";
-        // }
         else if (
             ifRead.toLowerCase() === "n" || 
             ifRead.toLowerCase() === "no") {
-            return "no";
+            return "No";
         }
-        // else if (
-        //     ifRead.toLowerCase().startsWith("n")) {
-        //     return "n";
-        // }
         console.log("incorrect ifRead value");
         return "incorrect ifRead value";
         }
 
     this.toggleIfRead = function() {
-        if(ifRead.toLowerCase() === "yes") {
+        if(ifRead.toLowerCase() === "yes" || 
+            ifRead.toLowerCase() === "y") {
             console.log("ifRead = yes")
             ifRead = "No"
             console.log(ifRead);
             return ifRead
-        } else if (ifRead.toLowerCase() === "no") {
+        } else if (ifRead.toLowerCase() === "no" || 
+            ifRead.toLowerCase() === "n") {
             console.log("ifRead = no")
             ifRead = "Yes";
             console.log(ifRead);
@@ -386,11 +381,11 @@ function removeBook(event){
     event.stopPropagation();
     let target = event.target;
     
-    //clean start so matches id property in prototype
     let bookId = target.getAttribute("class")
+    //clean start so matches id property in prototype
     let cleanedBookId = bookId.slice(3);
     
-    //remove book from library
+    //match with book from library and remove
     library = library.filter((book) => book.id !== cleanedBookId);
     
     //find card id for book and remove
@@ -406,21 +401,15 @@ function changeIfReadBook(event) {
     console.log(event);
     event.stopPropagation();
     let target = event.target;
-    console.log(target);
     
     //clean start so matches id property in prototype
     let bookId = target.getAttribute("class");
     let cleanedBookId = bookId.slice(3);
-    // console.log(ifReadValue);
-    console.log(bookId);
+    
     let ifReadValue = document.querySelector(`#${bookId} > div:last-of-type > span:last-child`);
-    console.log(ifReadValue.textContent);
     for (let book of library) {
         if(book.id === cleanedBookId) {
-            // book.toggleIfRead();
             ifReadValue.textContent = book.toggleIfRead();
-            console.log(book.ifRead);
-            console.log(book.title);
             console.log("We have a match");
         }
     }
