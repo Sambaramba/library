@@ -105,7 +105,7 @@ body {
 h1 {
   margin: auto;
   font-size: var(--x-large);
-  /* text-decoration: underline; */
+  padding-bottom: 0.5rem;
 }
 
 #header > #new-book-button {
