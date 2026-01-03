@@ -438,8 +438,44 @@ function changeIfReadBook(event) {
 //that way can do on author and title string values in their variables
 //can do in form data func?
 
-function capitaliseString(string) {
-    console.log(typeof string);
+//do i add a title capitalise func to just capitalise first word?
+
+// function capitaliseString(string) {
+//     if(typeof string !== "string") {
+//         return "not a string"
+//     }
+//     if(string.length === 1) {
+//         return string.toUpperCase();
+//     }
+
+//     let wordsArray = string.split(" ");
+//     let sortedArray = [];
+//     for (let word of wordsArray) {
+//         if(word.match(/^(\w\.)+/)) {
+//             // console.log(`${word} has multiple dots`);
+//             word = word.toUpperCase();
+//             sortedArray.push(word);
+//         }
+//         else {
+//             // console.log(`${word} doesn't contain multiple dots`);
+//             let firstLetter = word.slice(0,1).toUpperCase();
+//             let restOfWord = word.slice(1).toLowerCase();
+//             let capitalisedWord = firstLetter + restOfWord;
+//             word = capitalisedWord;
+//             sortedArray.push(word);
+//         }
+
+//     }
+//     sortedArray = sortedArray.join(" ");
+//     console.log(`capitilise string output is: ${sortedArray}`)
+//     return sortedArray
+// }
+
+// capitaliseString("J.r.R. tolkein.");
+// capitaliseString("the girl who played with fire");
+
+
+function capitaliseFirstWord(string) {
     if(typeof string !== "string") {
         // console.log("not a string");
         return "not a string"
@@ -447,18 +483,14 @@ function capitaliseString(string) {
     if(string.length === 1) {
         return string.toUpperCase();
     }
-
-    let wordsArray = string.split(" ");
-
-
     let firstLetter = string.slice(0,1).toUpperCase();
     let restOfWord = string.slice(1).toLowerCase();
     let capitalisedWord = firstLetter + restOfWord;
-    // console.log(capitalisedWord);
+    console.log(`capitalise first word output is: ${capitalisedWord}`);
     return capitalisedWord;
 }
 
-console.log(capitaliseString(45));
+capitaliseFirstWord("the girl who played with fire");
 
 //SORT BOOK ALPHABETICALLY
 
