@@ -108,12 +108,7 @@ closeButton.addEventListener("keydown", (event) => {
     }
 })
 
-
-
-//global variables for each book property
-//get formData input for each and store in variables
 //return anything?
-// const authorInput = document.querySelector("#authorInput");
 // Use capitalise function on all string variables
 
 function getFormData(event) {
@@ -124,16 +119,19 @@ function getFormData(event) {
     pagesValue = formData.get("pages");
     // console.log(typeof pagesValue);
     ifReadValue = formData.get("ifRead");
-    // console.log(authorValue);
-    // console.log(titleValue);
-    // console.log(pagesValue);
-    // console.log(ifReadValue);
     return
 }
 
+
+//SORT BOOK ALPHABETICALLY
+
+//sort authors surnames alphabetically
+//sort first name/initials
+//do i keep as author or split into first/initials and last names?
 //add first and last name inputs so cansort  properly?
 //last name, then first name then title
 //do i need localCompare?
+//nested sorts?
 function sortAlphabetically(array) {
     //sort authors
     // console.log(array.book.author);
@@ -205,6 +203,8 @@ addBookToLibrary("Joesph Heller", "Catch 22", 443, "No", library)
 addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "YES");
 
 addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+
+addBookToLibrary("J.r.r. tolkien", "the fellowship of the ring", 448, "no");
 
 sortAlphabetically(library);
 
@@ -301,7 +301,8 @@ displayBooksOnPage(library);
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     const formData = new FormData(form);
-    let authorValue = formData.get("author");
+    let authorFirstNameValue = formData.get("author-first-name");
+    let authorLastNameValue = formData.get("author-last-name");
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
@@ -492,17 +493,7 @@ function capitaliseFirstWord(string) {
 
 capitaliseFirstWord("the girl who played with fire");
 
-//SORT BOOK ALPHABETICALLY
 
-//sort authors surnames alphabetically
-//sort first name/initials
-//do i keep as author or split into first/initials and last names?
-// need to convert authors and titles to lowercase first
-//need to loop through and modifying array
-//use .toLowerCase() to convert both properties for each book to lower case
-//loop through array and sort authors alphabetically
-//maybe group authors together into seperate objects?
-//for authors with multiple books group then sort titles alphabetically
 
 
 
