@@ -19,12 +19,14 @@ let pagesInput = document.querySelector("#pages-input");
 
 let library = []
 
-function Book(author, title, pages, ifRead) {
+function Book(authorFirstName, authorLastName, title, pages, ifRead) {
 
     if (!new.target) {
         throw Error("You must use the 'new' keyword to call the constructor");
     }
-    this.author = author;
+    this.author = authorFirstName + authorLastName;
+    this.authorFirstName = authorFirstName;
+    this.authorLastName = authorLastName;
     this.title = title;
     this.pages = pages;
     //Does id stay the same?
