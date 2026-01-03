@@ -440,39 +440,39 @@ function changeIfReadBook(event) {
 
 //do i add a title capitalise func to just capitalise first word?
 
-// function capitaliseString(string) {
-//     if(typeof string !== "string") {
-//         return "not a string"
-//     }
-//     if(string.length === 1) {
-//         return string.toUpperCase();
-//     }
+function capitaliseAllWords(string) {
+    if(typeof string !== "string") {
+        return "not a string"
+    }
+    if(string.length === 1) {
+        return string.toUpperCase();
+    }
 
-//     let wordsArray = string.split(" ");
-//     let sortedArray = [];
-//     for (let word of wordsArray) {
-//         if(word.match(/^(\w\.)+/)) {
-//             // console.log(`${word} has multiple dots`);
-//             word = word.toUpperCase();
-//             sortedArray.push(word);
-//         }
-//         else {
-//             // console.log(`${word} doesn't contain multiple dots`);
-//             let firstLetter = word.slice(0,1).toUpperCase();
-//             let restOfWord = word.slice(1).toLowerCase();
-//             let capitalisedWord = firstLetter + restOfWord;
-//             word = capitalisedWord;
-//             sortedArray.push(word);
-//         }
+    let wordsArray = string.split(" ");
+    let sortedArray = [];
+    for (let word of wordsArray) {
+        if(word.match(/^(\w\.)+/)) {
+            // console.log(`${word} has multiple dots`);
+            word = word.toUpperCase();
+            sortedArray.push(word);
+        }
+        else {
+            // console.log(`${word} doesn't contain multiple dots`);
+            let firstLetter = word.slice(0,1).toUpperCase();
+            let restOfWord = word.slice(1).toLowerCase();
+            let capitalisedWord = firstLetter + restOfWord;
+            word = capitalisedWord;
+            sortedArray.push(word);
+        }
 
-//     }
-//     sortedArray = sortedArray.join(" ");
-//     console.log(`capitilise string output is: ${sortedArray}`)
-//     return sortedArray
-// }
+    }
+    sortedArray = sortedArray.join(" ");
+    console.log(`capitilise all words output is: ${sortedArray}`)
+    return sortedArray
+}
 
-// capitaliseString("J.r.R. tolkein.");
-// capitaliseString("the girl who played with fire");
+capitaliseAllWords("J.r.R. tolkein.");
+capitaliseAllWords("the girl who played with fire");
 
 
 function capitaliseFirstWord(string) {
