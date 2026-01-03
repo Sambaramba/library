@@ -24,7 +24,7 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
     if (!new.target) {
         throw Error("You must use the 'new' keyword to call the constructor");
     }
-    this.author = authorFirstName + authorLastName;
+    this.author = `${authorFirstName} ${authorLastName}`;
     this.authorFirstName = authorFirstName;
     this.authorLastName = authorLastName;
     this.title = title;
@@ -165,9 +165,10 @@ function sortAlphabetically(array) {
 };
 
 
-function addBookToLibrary(author, title, pages, ifRead) {
+function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead) {
     // let id = crypto.randomUUID();
-
+    //does below var keep if condition working?
+    let author = `${authorFirstName} ${authorLastName}`;
     //Code to stop adding duplicates
     for (const element of library) {
         if (title === element.title && author === element.author) {
@@ -176,9 +177,10 @@ function addBookToLibrary(author, title, pages, ifRead) {
             return "is duplicate"
         }
     }
-    let currentBook = new Book(author, title, pages, ifRead);
+    let currentBook = new Book( authorFirstName, authorLastName, title, pages, ifRead);
     //Display Value Correctly
     // console.log(typeof currentBook.pages);
+    console.log(currentBook.author);
     currentBook.ifRead = currentBook.sayIfRead();
 
     library.push(currentBook);
@@ -198,15 +200,15 @@ function addBookToLibrary(author, title, pages, ifRead) {
 
 
 
-addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
-addBookToLibrary("Joesph Heller", "Catch 22", 443, "No", library)
+addBookToLibrary("Joesph", "Heller", "Catch 22", 443, "No", library)
 
-addBookToLibrary("Steig Larsson", "The Girl Who Played With Fire", 576, "YES");
+addBookToLibrary("Steig", "Larsson", "The Girl Who Played With Fire", 576, "YES");
 
-addBookToLibrary("Steig Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
 
-addBookToLibrary("J.r.r. tolkien", "the fellowship of the ring", 448, "no");
+addBookToLibrary("J.r.r.", "tolkien", "the fellowship of the ring", 448, "no");
 
 sortAlphabetically(library);
 
@@ -244,6 +246,7 @@ function displayBooksOnPage(array) {
         authorDisplayLabel.textContent = `Author:`;
         const authorDisplayValue = document.createElement('span');
         authorDisplayValue.textContent = `${book.author}`;
+        // authorDisplayValue.textContent = `${book.authorFirstName}  ${book.authorLastName}`;
         authorDisplayDiv.appendChild(authorDisplayLabel);
         authorDisplayDiv.appendChild(authorDisplayValue);
         cardDiv.appendChild(authorDisplayDiv);
@@ -305,6 +308,7 @@ form.addEventListener("submit", (e) => {
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
     let authorLastNameValue = formData.get("author-last-name");
+    let authorValue = authorFirstNameValue + " " + authorLastNameValue;
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
@@ -312,7 +316,7 @@ form.addEventListener("submit", (e) => {
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
     cardContainer.innerHTML = "";
-    addBookToLibrary(authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
+    addBookToLibrary( authorFirstNameValue, authorLastNameValue, authorValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
