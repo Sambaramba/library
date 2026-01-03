@@ -310,7 +310,7 @@ form.addEventListener("submit", (e) => {
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
     cardContainer.innerHTML = "";
-    addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
+    addBookToLibrary(authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
