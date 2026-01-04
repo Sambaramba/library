@@ -11,61 +11,61 @@
     <div id="app-container">
         <div id="header">
             <h1>My Library</h1>
-            <button type="button" id="new-book-button">New book</button>
+            <button type="button" id="new-book-button">New Book</button>
         </div>
         
         <div id="card-container">
         </div>
-    </div>
 
-    <!-- MODAL POP UP -->
-    <div id="modal-wrapper">
-        <dialog id="modal" closeby="any">
-            <form action="" method="dialog" id="book-form">
-                <div>
-                    <h2>Add New Book Form</h2>
-                    <p>Please complete all required (*) fields.</p>
-                </div>
-                <fieldset>
-                    <legend id="author">Author:</legend>
+        <!-- MODAL POP UP -->
+        <div id="modal-wrapper">
+            <dialog id="modal" closeby="any">
+                <form action="" method="dialog" id="book-form">
                     <div>
-                        <label for="author-first-name">First name/s:</label>
-                        <input type="text" id="author-first-name" name="author-first-name" required>
+                        <h2>Add New Book Form</h2>
+                        <p>Please complete all required (*) fields.</p>
+                    </div>
+                    <fieldset>
+                        <legend id="author">Author</legend>
+                        <div>
+                            <label for="author-first-name">First name/s</label>
+                            <input type="text" id="author-first-name" name="author-first-name" required>
+                        </div>
+                        <div>
+                            <label for="author-last-name">Last name/s</label>
+                            <input type="text" id="author-last-name" name="author-last-name" required>
+                        </div>
+                    </fieldset>
+                    <div>
+                        <label for="title-input">Book title</label>
+                        <input type="text" id="title-input" name="title" required>
                     </div>
                     <div>
-                        <label for="author-last-name">Last name/s:</label>
-                        <input type="text" id="author-last-name" name="author-last-name" required>
+                        <div>
+                            <label for="pages-input">How many pages does the book have?</label>
+                            <input type="number" id="pages-input" name="pages" min="0" required>
+                        </div>
+                        <div>
+                            <fieldset>
+                                <legend>Have you read it?</legend>
+                                <div id="radio-container">
+                                    <label class="radio-button" for="if-read-yes">
+                                        Yes
+                                        <input type="radio" id="if-read-yes" name="if-read" value="yes" checked required>
+                                    </label>
+                                    <label class="radio-button" for="if-read-no">
+                                        No
+                                        <input type="radio" id="if-read-no" name="if-read" value="no" required>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
                     </div>
-                </fieldset>
-                <div>
-                    <label for="title-input">Book title</label>
-                    <input type="text"id="title-input" name="title" required>
-                </div>
-                <div>
-                    <div>
-                        <label for="pages-input">How many pages does the book have?</label>
-                        <input type="number" id="pages-input" name="pages" min="0" required>
-                    </div>
-                    <div>
-                        <fieldset>
-                            <legend>Have you read it?</legend>
-                            <div id="radio-container">
-                                <label class="radio-button" for="if-read-yes">
-                                    Yes
-                                    <input type="radio" id="if-read-yes" name="if-read" value="yes" checked required>
-                                </label>
-                                <label class="radio-button" for="if-read-no">
-                                    No
-                                    <input type="radio" id="if-read-no" name="if-read" value="no" required>
-                                </label>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-                <button type="submit" id="add-book-button">add book</button>
-            </form>
-            <button type="button" id="close-button">X</button>
-        </dialog>
+                    <button type="submit" id="add-book-button">Add Book</button>
+                </form>
+                <button type="button" id="close-button">X</button>
+            </dialog>
+        </div>
     </div>   
     
 </body>
