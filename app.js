@@ -308,15 +308,19 @@ form.addEventListener("submit", (e) => {
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
     let authorLastNameValue = formData.get("author-last-name");
-    let authorValue = authorFirstNameValue + " " + authorLastNameValue;
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
+    // console.log(authorFirstNameValue);
+    // console.log(authorLastNameValue);
+    // console.log(titleValue);
+    // console.log(pagesValue);
+    // console.log(ifReadValue);
     //need to exit out if book already in library;
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
     cardContainer.innerHTML = "";
-    addBookToLibrary( authorFirstNameValue, authorLastNameValue, authorValue, titleValue, pagesValue, ifReadValue);
+    addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
