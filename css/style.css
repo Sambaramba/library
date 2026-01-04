@@ -72,6 +72,7 @@ h1, h2, h3, h4, h5, h6 {
 
   /*Custom fonts sizes*/
   --medium: 1rem;
+  --large: 2rem;
   --x-large: 3rem;
 
   /*Custom font weights*/
@@ -79,10 +80,21 @@ h1, h2, h3, h4, h5, h6 {
   
 }
 
-/*-----------Header section-------------*/
+/*-------Universal and Cross-section groupings---------*/
 
 body {
   min-width: 100vw;
+}
+
+h1 {
+  font-size: var(--x-large);
+}
+
+h1,
+h2 {
+  font-size: var(--large);
+  margin: auto;
+  padding-bottom: 0.5rem;
 }
 
 /* #header,
@@ -94,7 +106,11 @@ button, input:not([type=radio]) {
   /* box-shadow: 0.06125rem 0.125rem 0.125rem var(--box-shadow-small); */
   box-shadow: 0.125rem 0.25rem 0.25rem var(--box-shadow-small);
   border-radius: 0.5rem;
+  height: 1.75rem;
 }
+
+
+/*-----------Header section-------------*/
 
 #modal, #header {
   box-shadow: 0.25rem 0.5rem 0.5rem var(--box-shadow-large);
@@ -118,12 +134,6 @@ button, input:not([type=radio]) {
   padding-right: 10%;
   border: 0.5rem solid var(--purple);
   border-radius: 0.5rem;
-}
-
-h1 {
-  margin: auto;
-  font-size: var(--x-large);
-  padding-bottom: 0.5rem;
 }
 
 #header > #new-book-button {
@@ -206,18 +216,15 @@ h1 {
 
 
 
-/*----------MODAL STYLES------------*/
+/*-------------------MODAL STYLES----------------------------*/
 
-* {
-  /* border: 1px solid red; */
-}
 
 #modal {
   border-radius: 5px;
   padding: 2rem;
   padding-top: 3rem;
   /* max-width: 90vw; */
-  width: clamp(30rem, 85vw, 60rem);
+  width: clamp(40rem, 90vw, 60rem);
   min-height: 23rem;
 
   /* position: relative; */
@@ -233,26 +240,42 @@ form {
   flex-direction: column;
   gap: 1.25rem;
   max-width: 95%;
+  /* width: clamp(40rem, 85vw, 60rem); */
 }
 
 form > div,
-form > fieldset:first-of-type > *,
+form > fieldset > *,
 form > div:last-of-type > :first-child {
   display: flex;
   flex-direction: column;
   
 }
+
+form > :first-child p {
+  margin: auto;
+}
+
+#author,
+form > div:nth-of-type(2) label,
+form > div:nth-of-type(3) > div > label {
+  font-size: var(--medium);
+  font-weight: var(--bold);
+}
+
 [type="number"] {
   width: 10rem;
 }
 
-fieldset:first-of-type {
-
+form > fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
 }
 
 form > div:last-of-type {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(20rem,1fr) minmax(10rem,1fr);
+  gap: 2rem;
 }
 
 fieldset {
