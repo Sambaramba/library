@@ -63,6 +63,7 @@ h1, h2, h3, h4, h5, h6 {
   --green: rgb(79, 251, 174);
   --orange: hsl(32, 95%, 55%);
   --purple: hsl(257, 97%, 71%);
+
   --box-shadow-small: hsl(0deg 0% 0% / 0.2);
   --box-shadow-medium: hsl(0deg 0% 0% / 0.3);
   --box-shadow-large: hsl(0deg 0% 0% / 0.3);
@@ -89,13 +90,14 @@ body {
 } */
 
 button, input:not([type=radio]) {
-  box-shadow: 0.06125rem 0.125rem 0.125rem var(--box-shadow-small);
+  /* box-shadow: 0.06125rem 0.125rem 0.125rem var(--box-shadow-small); */
   box-shadow: 0.125rem 0.25rem 0.25rem var(--box-shadow-small);
   border-radius: 0.5rem;
 }
 
 #modal, #header {
   box-shadow: 0.25rem 0.5rem 0.5rem var(--box-shadow-large);
+  border-radius: 0.5rem;
 }
 
 #app-container {
@@ -158,27 +160,44 @@ h1 {
 .card {
   /* min-width: 10rem; */
   height: 30rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
+  /* display: flex; */
+  display: grid;
+  grid-template-rows: repeat(2, 7rem) repeat(2, 4rem) repeat(2, 1fr);
+  /* flex-direction: column; */
+  /* align-items: center; */
+  /* justify-content: space-evenly; */
   border: 0.25rem solid var(--purple);
   border-radius: 0.5rem;
-  padding: 0 1.5rem;
+  padding: 1rem 1.5rem;
   text-align: center;
   box-shadow: 0.125rem 0.25rem 0.25rem var(--box-shadow-small);
 }
 
-.card :last-child {
-  margin-top: -1.5rem;
-}
+/* .card > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+} */
 
 .card-child-div {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  /* align-items: center; */
   justify-content: center;
-  gap: 1.5rem;
+  /* gap: 1.5rem;*/
+ }
+
+ .card > :first-child,
+ .card > div:nth-of-type(2) {
+  justify-content: start;
+ }
+
+.card button {
+  height: 2rem;
+}
+
+.card :last-child {
+  /* margin-top: -1.5rem; */
 }
 
 
