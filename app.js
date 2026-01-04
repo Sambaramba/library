@@ -242,7 +242,7 @@ function displayBooksOnPage(array) {
         
         const authorDisplayDiv = document.createElement('div')
         authorDisplayDiv.classList.add("card-child-div");
-        const authorDisplayLabel = document.createElement('span');
+        const authorDisplayLabel = document.createElement('h4');
         authorDisplayLabel.textContent = `Author:`;
         const authorDisplayValue = document.createElement('span');
         authorDisplayValue.textContent = `${book.author}`;
@@ -253,7 +253,7 @@ function displayBooksOnPage(array) {
 
         const titleDisplayDiv = document.createElement('div')
         titleDisplayDiv.classList.add("card-child-div");
-        const titleDisplayLabel = document.createElement('span');
+        const titleDisplayLabel = document.createElement('h4');
         titleDisplayLabel.textContent = "Title:";
         const titleDisplayValue = document.createElement('span');
         titleDisplayValue.textContent = `${book.title}`;
@@ -263,7 +263,7 @@ function displayBooksOnPage(array) {
 
         const pagesDisplayDiv = document.createElement('div')
         pagesDisplayDiv.classList.add("card-child-div");
-        const pagesDisplayLabel = document.createElement('span');
+        const pagesDisplayLabel = document.createElement('h4');
         pagesDisplayLabel.textContent = "No of pages:";
         const pagesDisplayValue = document.createElement('span');
         pagesDisplayValue.textContent = `${book.pages}`;
@@ -273,7 +273,7 @@ function displayBooksOnPage(array) {
 
         const ifReadDisplayDiv = document.createElement('div')
         ifReadDisplayDiv.classList.add("card-child-div");
-        const ifReadDisplayLabel = document.createElement('span');
+        const ifReadDisplayLabel = document.createElement('h4');
         ifReadDisplayLabel.textContent = "Have you read this book?";
         const ifReadDisplayValue = document.createElement('span');
         ifReadDisplayValue.textContent = `${book.ifRead}`;
