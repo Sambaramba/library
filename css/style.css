@@ -34,22 +34,22 @@ img, picture, video, canvas, svg {
 }
 
 /* 8. Inherit fonts for form controls */
-/* input, button, textarea, select {
+input, button, textarea, select {
   font: inherit;
-} */
+}
 
 /* 9. Avoid text overflows */
-/* p, h1, h2, h3, h4, h5, h6 {
+p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
-} */
+}
 
 /* 10. Improve line wrapping */
-/* p {
+p {
   text-wrap: pretty;
 }
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
-} */
+}
 
 /*
   11. Create a root stacking context(for app container);
@@ -166,7 +166,7 @@ button, input:not([type=radio]) {
   width: 100%;
   display: grid;
   /* grid-template-columns: repeat(2,2fr) repeat(4, 1fr); */
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
   gap: 2rem;
   /* grid-template-rows: 4rem; */
   /* grid-auto-rows: 5rem; */
@@ -175,7 +175,7 @@ button, input:not([type=radio]) {
 
 .card {
   /* min-width: 10rem; */
-  height: 30rem;
+  height: 32rem;
   /* display: flex; */
   display: grid;
   grid-template-rows: 6rem 7rem repeat(2, 4rem) repeat(2, 3rem);
