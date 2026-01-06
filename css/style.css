@@ -272,25 +272,34 @@ form > div:nth-of-type(3) > div > label
   width: 10rem;
 }
 
-form > fieldset {
+fieldset {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* grid-template-columns: repeat(2, 1fr); */
+  border: none;
   gap: 1rem;
 }
 
 form > div:last-of-type {
-  display: grid;
-  grid-template-columns: minmax(20rem,1fr) minmax(10rem,1fr);
-  gap: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
-fieldset {
-  border: none;
-  /* gap: 1rem; */
+form > div:last-of-type > :first-child {
+  min-width: 23rem;
 }
+
+div:last-of-type > fieldset {
+  /* width: minmax(10rem, 1fr); */
+  min-width: 10rem;
+}
+
+/*--radio button styles-----*/
 
 #radio-container {
   display: grid;
+  /* display: flex; */
   grid-template-columns: 7rem auto;
   grid-template-rows: 1.5rem;
   align-content: center;
