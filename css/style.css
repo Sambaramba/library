@@ -253,7 +253,6 @@ form > fieldset > *,
 form > div:last-of-type > :first-child {
   display: flex;
   flex-direction: column;
-  
 }
 
 form > :first-child p {
@@ -261,8 +260,9 @@ form > :first-child p {
 }
 
 legend,
-form > div:nth-of-type(2) label,
-form > div:nth-of-type(3) > div > label
+form > div > label,
+form > div > div > label
+/* form > div:nth-of-type(3) > div > label */
  {
   font-size: var(--medium);
   font-weight: var(--bold);
