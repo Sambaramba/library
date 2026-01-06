@@ -90,9 +90,12 @@ h1 {
   font-size: var(--x-large);
 }
 
-h1,
 h2 {
   font-size: var(--large);
+}
+
+h1,
+h2 {
   margin: auto;
   padding-bottom: 0.5rem;
 }
