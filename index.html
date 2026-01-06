@@ -25,28 +25,19 @@
                         <h2>Add New Book Form</h2>
                         <p>Please complete all required (*) fields.</p>
                     </div>
-                    <fieldset>
-                        <legend id="author">Author</legend>
-                        <div>
-                            <label for="author-first-name">First name/s</label>
-                            <input type="text" 
-                                   id="author-first-name" 
-                                   name="author-first-name" 
-                                   maxlength="30"
-                                   pattern="^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*(?: [A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*)*"
-                                   required>
-                        </div>
-                        <div>
-                            <label for="author-last-name">Last name/s</label>
-                            <input type="text" 
-                                   id="author-last-name" 
-                                   name="author-last-name"
-                                   maxlength="70"
-                                   pattern="^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*(?: [A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*)*"                                   required>
-                        </div>
-                    </fieldset>
+                    <!-- <fieldset> -->
+                        <!-- <legend id="author">Author</legend> -->
                     <div>
-                        <label for="title-input">Book title</label>
+                        <label for="author-first-name">Author First Name/s</label>
+                        <input type="text" id="author-first-name" name="author-first-name" maxlength="30" required/>
+                    </div>
+                    <div>
+                        <label for="author-last-name">Author Last Name/s</label>
+                        <input type="text"id="author-last-name" name="author-last-name" maxlength="70" required>
+                    </div>
+                    <!-- </fieldset> -->
+                    <div>
+                        <label for="title-input">Book Title</label>
                         <input type="text" id="title-input" name="title" maxlength="100" required>
                     </div>
                     <div>
