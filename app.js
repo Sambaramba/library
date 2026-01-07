@@ -8,7 +8,8 @@ const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
-let authorInput = document.querySelector("#author-input");
+let authorFirstNameInput = document.querySelector("#author-first-name");
+let authorLastNameInput = document.querySelector("#author-last-name");
 let titleInput = document.querySelector("#title-input");
 let pagesInput = document.querySelector("#pages-input");
 
@@ -160,14 +161,15 @@ function sortAlphabetically(array) {
         return 1;
     });
     // console.log(library);
-    return array
+    return array;
     
 };
 
 
 function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead) {
-    // let id = crypto.randomUUID();
-    //does below var keep if condition working?
+    
+    //think this i where i add capitalise funcs
+    
     let author = `${authorFirstName} ${authorLastName}`;
     //Code to stop adding duplicates
     for (const element of library) {
@@ -184,15 +186,6 @@ function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead)
     currentBook.ifRead = currentBook.sayIfRead();
 
     library.push(currentBook);
-    // console.log(library);
-    //return books sorted alphabetically;
-    //below function breaks code when called here
-    // sortAlphabetically(library);
-
-    authorInput = undefined;
-    titleInput = undefined;
-    pagesInput = undefined;
-    //make sure authors and titles are displayed correctly
     
     return
 }
@@ -504,8 +497,29 @@ function capitaliseFirstWord(string) {
 capitaliseFirstWord("the girl who played with fire");
 
 
+/*----Form Validation helper funcs----*/
 
 
+
+function checkInputWordLengths(inputValue) {
+
+    /*use split and then every with word length < 28*/
+
+    const wordsArray = inputValue.split(" ");
+    console.log(wordsArray);
+    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
+
+    
+    if (wordsArray.every(isBelowMaxWordLength)) {
+        console.log(true);
+        return true
+    }
+    console.log(false);
+     return false;
+}
+
+checkInputWordLengths("ddddddddddddddddddd ddd ddd dddddddddddddddddddddddddddddddddddddddddd");
+checkInputWordLengths("ssss sdfdfsdfd sdfdsfdsf sdfdsfs");
 
 
 
