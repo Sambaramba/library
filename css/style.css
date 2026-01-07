@@ -260,6 +260,14 @@ form > div:last-of-type > :first-child {
   flex-direction: column;
 }
 
+input:not([type="radio"]):user-valid {
+  border-color: blue;
+}
+
+input:not([type="radio"]):user-invalid {
+  border-color: red;
+}
+
 form > :first-child p {
   margin: auto;
 }
