@@ -296,14 +296,21 @@ function displayBooksOnPage(array) {
 displayBooksOnPage(library);
 
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    console.log(event);
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
     let authorLastNameValue = formData.get("author-last-name");
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
+    if (checkInputWordLengths(authorFirstNameValue) === false ||
+        checkInputWordLengths(authorLastNameValue) === false ||
+        checkInputWordLengths(titleValue) === false) {
+            console.log("maximum word length is 28");
+            return;
+        };
     // console.log(authorFirstNameValue);
     // console.log(authorLastNameValue);
     // console.log(titleValue);
@@ -504,7 +511,7 @@ capitaliseFirstWord("the girl who played with fire");
 function checkInputWordLengths(inputValue) {
 
     /*use split and then every with word length < 28*/
-
+    console.log(inputValue);
     const wordsArray = inputValue.split(" ");
     console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
