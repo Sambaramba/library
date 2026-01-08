@@ -29,11 +29,23 @@
                         <!-- <legend id="author">Author</legend> -->
                     <div>
                         <label for="author-first-name">Author First Name/s</label>
-                        <input type="text" id="author-first-name" name="author-first-name" maxlength="40" required/>
+                        <input type="text"
+                               id="author-first-name" 
+                               name="author-first-name" 
+                               maxlength="40" 
+                               pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
+                               title="can include letters, single spaces,apostrophes(') and hyphens(-) but words can only start and end with letters" 
+                               required/>
                     </div>
                     <div>
                         <label for="author-last-name">Author Last Name/s</label>
-                        <input type="text"id="author-last-name" name="author-last-name" maxlength="70" required>
+                        <input type="text" 
+                               id="author-last-name" 
+                               name="author-last-name" 
+                               maxlength="70" 
+                               pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
+                               title="can include letters, single spaces,apostrophes(') and hyphens(-) but words can only start and end with letters" 
+                               required>
                     </div>
                     <!-- </fieldset> -->
                     <div>
