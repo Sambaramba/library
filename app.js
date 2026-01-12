@@ -13,6 +13,7 @@ let authorLastNameInput = document.querySelector("#author-last-name");
 let titleInput = document.querySelector("#title-input");
 let pagesInput = document.querySelector("#pages-input");
 
+
 // let authorValue = undefined;
 // let titleValue = undefined;
 // let pagesValue = undefined;
@@ -117,7 +118,8 @@ closeButton.addEventListener("keydown", (event) => {
 function getFormData(event) {
     event.preventDefault();
     const formData = new FormData(form);
-    authorValue = formData.get("author");
+    authorFirstNameValue = formData.get("author-first-name");
+    authorLastNameValue = formData.get("author-last-name");
     titleValue = formData.get("title");
     pagesValue = formData.get("pages");
     // console.log(typeof pagesValue);
@@ -168,9 +170,14 @@ function sortAlphabetically(array) {
 
 function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead) {
     
-    //think this i where i add capitalise funcs
+    //Capitalise author and title for display
+    authorFirstName = capitaliseAllWords(authorFirstName);
+    authorLastName  = capitaliseAllWords(authorLastName);
+    title = capitaliseAllWords(title);
+    
     
     let author = `${authorFirstName} ${authorLastName}`;
+
     //Code to stop adding duplicates
     for (const element of library) {
         if (title === element.title && author === element.author) {
@@ -295,7 +302,8 @@ function displayBooksOnPage(array) {
 
 displayBooksOnPage(library);
 
-
+//dont think both variables ending in input and value
+//do i add form data code into function with the checklength func as helper?
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     console.log(event);
@@ -305,10 +313,17 @@ form.addEventListener("submit", (event) => {
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
+    // authorFirstNameValue = capitaliseAllWords(authorFirstNameValue);
+    console.log(authorFirstNameInput.value);
+    console.log(authorFirstNameInput.getAttribute("title"));
     if (checkInputWordLengths(authorFirstNameValue) === false ||
         checkInputWordLengths(authorLastNameValue) === false ||
         checkInputWordLengths(titleValue) === false) {
             console.log("maximum word length is 28");
+            // let invalidMessageSpan = document.createElement("span");
+            // invalidMessageSpan.addClassList("invalid-input");
+            // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
+            // <span class="invalid-input">Maximum word length is 28 characters!</span>
             return;
         };
     // console.log(authorFirstNameValue);
@@ -328,32 +343,6 @@ form.addEventListener("submit", (event) => {
     openCheck(modal);
 });
 
-
-// addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
-
-// addBookButton.addEventListener("click",addBookToLibrary);
-// addBookButton.addEventListener("click",sortAlphabetically);
-// form.addEventListener("submit", getFormData);
-// addBookButton.addEventListener("click",(event) => {
-//     // event.preventDefault;
-//     addBookToLibrary(authorValue, titleValue, pagesValue, ifReadValue);
-//     sortAlphabetically(library);
-//     displayBooksOnPage(library);
-// });
-
-// addBookButton.addEventListener("click", displayBooksOnPage);
-
-
-// function removeBooksFromPage() {
-
-//     const booksToRemove = document.querySelectorAll('#card-container > *');
-//     booksToRemove.forEach(book => {
-//         console.log(book);
-//         book.remove()}
-//     );
-    
-// }
-
 //add event listener to all remove book buttons
 //convert to array
 //find how to get unique id from book on page
@@ -367,33 +356,8 @@ let toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type"
 let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
 const bookCards = document.querySelectorAll(".card");
 console.log(bookCards);
-//adding multiple events with for each doesn't work
-// bookCards.forEach((book) => {
-//     console.log(book);
-//     book.addEventListener("click", removeBookFromLibrary);
-//     // book.addEventListener("keydown", removeBookFromLibrary);
-// });
 
 
-//could you add when creating remove button and select once?
-//or add when adding book to library?
-// removeBookButtons.forEach((button) => {
-    // console.log(button);
-    // button.addEventListener("click", removeBook);
-    // button.addEventListener("keydown", removeBookFromLibrary);
-// });
-// cardContainer.addEventListener("click", removeBookFromLibrary);
-
-// for (let book of removeBookButtons) {
-//     console.log(book);
-// }
-
-// removeBookButtons.forEach((book) => {
-//     book.addEventListener("click", (event) => {
-//         console.log(event);
-//         console.log(event.target);
-//     });
-// })
 
 function removeBook(event){
 
@@ -507,11 +471,25 @@ capitaliseFirstWord("the girl who played with fire");
 /*----Form Validation helper funcs----*/
 
 
+//.change parameter to array/all text input variables
+//make into array if not and loop through
+//Do i just add variables and check each seperately then add the span if true?
+//for each input split and check if every word is below
+//if not add span element with message to the input
+//look at addBooksToLibrary to work out how to connect value to the html element
+
+//want array of values for validation but for input events want single variable
+
+//to add span would need input element as parameter and use input.value to check input
+//then you can add the span to that inputs as a sibling?
+//i have changed inputValue parameter to input
+// i have then refactored code in func to match
 
 function checkInputWordLengths(inputValue) {
-
+    // console.log(input.textContent);
+    // let inputValue = input.value;
     /*use split and then every with word length < 28*/
-    console.log(inputValue);
+    // console.log(inputValue);
     const wordsArray = inputValue.split(" ");
     console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
@@ -522,13 +500,38 @@ function checkInputWordLengths(inputValue) {
         return true
     }
     console.log(false);
+    // let invalidMessageSpan = document.createElement("span");
+        // invalidMessageSpan.addClassList("invalid-input");
+        // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
+        // input.insertAdjacentElement('afterend', invalidMessageSpan)
+            // <span class="invalid-input">Maximum word length is 28 characters!</span>
      return false;
 }
 
-checkInputWordLengths("ddddddddddddddddddd ddd ddd dddddddddddddddddddddddddddddddddddddddddd");
-checkInputWordLengths("ssss sdfdfsdfd sdfdsfdsf sdfdsfs");
+// checkInputWordLengths("ddddddddddddddddddd ddd ddd dddddddddddddddddddddddddddddddddddddddddd");
+// checkInputWordLengths("ssss sdfdfsdfd sdfdsfdsf sdfdsfs");
+// checkInputWordLengths(authorFirstNameInput);
 
 
+//function change display value to none when inputs contain 28+ word
+//so want to check length on input event firing
+//if an input contains 28+ word change to display:flex? or inline?
+//otherwise display:none
+//so add to inputs but have property of display: none;
+let textInputs = document.querySelectorAll("input[type=text]");
+textInputs.forEach(input => {
+    input.addEventListener("input", displayMaxWordLengthError)
+})
+
+ function displayMaxWordLengthError(array) {
+     array.forEach((textInput) => {
+        if(checkInputWordLengths(textInput) === false) {
+            console.log(textInput);
+        }}
+     )}
+
+
+/*-----------UNUSED CODE ---------------------*/
 
 //REMOVE DUPLICATE HELPER FUNCTION
 
