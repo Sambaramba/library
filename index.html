@@ -27,7 +27,7 @@
                     </div>
                     <!-- <fieldset> -->
                         <!-- <legend id="author">Author</legend> -->
-                    <div>
+                    <div >
                         <label for="author-first-name">Author First Name/s
                         </label>
                         <input type="text"
@@ -37,6 +37,7 @@
                                pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
                                title="Can only include letters, single spaces,apostrophes(') and hyphens(-). Words can only start and end with letters" 
                                required/>
+                        <span id="first-name-error-message-span" class="invalid-input">Maximum word length is 28 characters!</span>
                     </div>
                     <div>
                         <label for="author-last-name">Author Last Name/s</label>
@@ -47,11 +48,13 @@
                                pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
                                title="Can only include letters, single spaces,apostrophes(') and hyphens(-). Words can only start and end with letters" 
                                required>
+                        <span id="last-name-error-message-span" class="invalid-input">Maximum word length is 28 characters!</span>
                     </div>
                     <!-- </fieldset> -->
                     <div>
                         <label for="title-input">Book Title</label>
                         <input type="text" id="title-input" name="title" maxlength="100" required>
+                        <span id="title-error-message-span" class="invalid-input">Maximum word length is 28 characters!</span>
                     </div>
                     <div>
                         <div>
