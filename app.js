@@ -298,7 +298,7 @@ function displayBooksOnPage(array) {
 
 let authorFirstNameInput = document.querySelector("#author-first-name");
 let authorLastNameInput = document.querySelector("#author-last-name");
-let titleInput = document.querySelector("#title-input");
+let bookTitleInput = document.querySelector("#title-input");
 let pagesInput = document.querySelector("#pages-input");
 
 let authorFirstNameSpan = document.querySelector("#author-first-name-span");
@@ -323,18 +323,18 @@ form.addEventListener("submit", (event) => {
     // let pagesValue = formData.get("pages");
     let authorFirstNameValue = authorFirstNameInput.value;
     let authorLastNameValue = authorLastNameInput.value;
-    let titleValue = titleInput.value;
+    let titleValue = bookTitleInput.value;
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
     console.log(authorFirstNameInput.value);
     console.log(authorLastNameInput.value);
-    console.log(titleInput.value);
+    console.log(bookTitleInput.value);
     console.log(pagesInput.value);
 
     console.log(authorFirstNameInput.getAttribute("title"));
     if (checkInputWordLengths(authorFirstNameInput.value) === false ||
         checkInputWordLengths(authorLastNameInput.value) === false ||
-        checkInputWordLengths(titleInput.value) === false) {
+        checkInputWordLengths(bookTitleInput.value) === false) {
             console.log("maximum word length is 28");
             // let invalidMessageSpan = document.createElement("span");
             // invalidMessageSpan.addClassList("invalid-input");
@@ -352,7 +352,7 @@ form.addEventListener("submit", (event) => {
     //need to clear form inputs.
     cardContainer.innerHTML = "";
     // addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
-    addBookToLibrary( authorFirstNameInput.value, authorLastNameInput.value, titleInput.value, pagesInput.value, ifReadValue);
+    addBookToLibrary( authorFirstNameInput.value, authorLastNameInput.value, bookTitleInput.value, pagesInput.value, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
@@ -490,9 +490,9 @@ function checkInputWordLengths(inputValue) {
     // console.log(input.textContent);
     // let inputValue = input.value;
     /*use split and then every with word length < 28*/
-    console.log(inputValue);
+    // console.log(inputValue);
     const wordsArray = inputValue.split(" ");
-    console.log(wordsArray);
+    // console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
 
     
@@ -520,10 +520,6 @@ function checkInputWordLengths(inputValue) {
 //otherwise display:none
 //so add to inputs but have property of display: none;
 authorFirstNameInput.addEventListener("input", (event) => {
-    console.log(event);
-    console.log(authorFirstNameInput.value);
-    console.log(checkInputWordLengths(authorFirstNameInput.value));
-    console.log(event.target.id);
 
     if (checkInputWordLengths(authorFirstNameInput.value) === false) {
         console.log(false);
@@ -538,34 +534,74 @@ authorFirstNameInput.addEventListener("input", (event) => {
     if (!authorFirstNameInput.value) {
         authorFirstNameInput.style.borderColor = "black";
     }
-
-    // authorFirstNameInput.style.borderColor = "blue";
-    // console.log(authorFirstNameInput.validity);
-    // element.setCustomValidity("Maximum word length is 28 characters!")
-
-    // element.setCustomValidity('');
 })
+
+authorLastNameInput.addEventListener("input", (event) => {
+
+    if (checkInputWordLengths(authorLastNameInput.value) === false) {
+        console.log(false);
+        authorLastNameSpan.style.display = "inline";
+        authorLastNameInput.style.borderColor = "red";
+    }
+    else {
+        authorLastNameSpan.style.display = "none"
+        authorLastNameInput.style.borderColor = "blue"
+    };
+
+    if (!authorLastNameInput.value) {
+        authorLastNameInput.style.borderColor = "black";
+    }
+})
+
+bookTitleInput.addEventListener("input", (event) => {
+
+    if (checkInputWordLengths(bookTitleInput.value) === false) {
+        console.log(false);
+        bookTitleSpan.style.display = "inline";
+        bookTitleInput.style.borderColor = "red";
+    }
+    else {
+        bookTitleSpan.style.display = "none"
+        bookTitleInput.style.borderColor = "blue"
+    };
+
+    if (!bookTitleInput.value) {
+        bookTitleInput.style.borderColor = "black";
+    }
+})
+
+
 // let textInputs = document.querySelectorAll("input[type=text]");
 // textInputs.forEach(input => {
 //     input.addEventListener("input", (event) => {
+//         console.log(input.value);
 //             displayMaxWordLengthError(input);
 //         }
 //     )
 // })
 
- function displayMaxWordLengthError(textInput) {
-    //  textInputs.forEach((textInput) => {
-        console.log(textInput.id);
-            if(checkInputWordLengths(textInput.value) === false) {
-                console.log(textInput.value);
-            }
+//  function displayMaxWordLengthError(textInput) {
+//     //  textInputs.forEach((textInput) => {
+//     console.log(textInput.id);
+//     console.log(textInput.value);
+//     // if(checkInputWordLengths(textInput.value) === false) {
+//     //             console.log(textInput.value);
+//     //     }
 
-        // if(textInput.id === "author-first-name") {
-        //    
-        // }
-        // }
-    //  )
-    }
+//     if (checkInputWordLengths(textInput.value) === false) {
+//     console.log(false);
+//     authorFirstNameSpan.style.display = "inline";
+//     authorFirstNameInput.style.borderColor = "red";
+//     }
+//     else {
+//         // authorFirstNameSpan.style.display = "none"
+//         textInput.style.borderColor = "blue"
+//     };
+
+//     if (!textInput.value) {
+//         textInput.style.borderColor = "black";
+//     }
+// }
 
 
 /*-----------UNUSED CODE ---------------------*/
