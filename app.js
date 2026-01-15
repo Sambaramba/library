@@ -126,22 +126,39 @@ closeButton.addEventListener("keydown", (event) => {
 
 //SORT BOOK ALPHABETICALLY
 
+//clean values first
 //sort authors surnames alphabetically
 //if 0 sort first name
 //if first names are 0 sort by title
 //so if zero for last names do first name check and so on
 //do i need localCompare?
 //nested sorts?
-function sortAlphabetically(array) {
+
+function cleanWord(arrayOfObjects) {
+    //create new array of objects with property values only containing letters and numbers
+    arrayOfObjects.forEach((object) => {
+        for (const property in object) {
+            //act on string property values
+            //remove all characters except letters and numbers?
+            //replace it property value with cleaned value in new array of objects
+            if(typeof property === "string") {
+                property.split(" ");
+            }
+        }
+    })
+}
+
+function sortAlphabetically(arrayOfObjects) {
     //sort authors
     // console.log(array.book.author);
-    array.sort((a, b) =>
+    console.log(arrayOfObjects);
+    arrayOfObjects.sort((a, b) =>
         // console.log(typeof a);
         a.author.toLowerCase().localeCompare(b.author.toLowerCase())
     );
     
     //then sort book titles if author has multiple
-    array.sort((a, b) => {
+    arrayOfObjects.sort((a, b) => {
         const authorA = a.author.toLowerCase();
         const authorB = b.author.toLowerCase();
         const titleA = a.title.toLowerCase();
@@ -158,7 +175,7 @@ function sortAlphabetically(array) {
         return 1;
     });
     // console.log(library);
-    return array;
+    return arrayOfObjects;
     
 };
 
@@ -317,42 +334,26 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
     console.log(event);
     const formData = new FormData(form);
-    // let authorFirstNameValue = formData.get("author-first-name");
-    // let authorLastNameValue = formData.get("author-last-name");
-    // let titleValue = formData.get("title");
-    // let pagesValue = formData.get("pages");
-    let authorFirstNameValue = authorFirstNameInput.value;
-    let authorLastNameValue = authorLastNameInput.value;
-    let titleValue = bookTitleInput.value;
+    let authorFirstNameValue = formData.get("author-first-name");
+    let authorLastNameValue = formData.get("author-last-name");
+    let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
-    console.log(authorFirstNameInput.value);
-    console.log(authorLastNameInput.value);
-    console.log(bookTitleInput.value);
-    console.log(pagesInput.value);
+    // let authorFirstNameValue = authorFirstNameInput.value;
+    // let authorLastNameValue = authorLastNameInput.value;
+    // let titleValue = bookTitleInput.value;
 
     console.log(authorFirstNameInput.getAttribute("title"));
-    if (checkInputWordLengths(authorFirstNameInput.value) === false ||
-        checkInputWordLengths(authorLastNameInput.value) === false ||
-        checkInputWordLengths(bookTitleInput.value) === false) {
+    if (checkInputWordLengths(authorFirstNameValue) === false ||
+        checkInputWordLengths(authorLastNameValue) === false ||
+        checkInputWordLengths(titleValue) === false) {
             console.log("maximum word length is 28");
-            // let invalidMessageSpan = document.createElement("span");
-            // invalidMessageSpan.addClassList("invalid-input");
-            // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
-            // <span class="invalid-input">Maximum word length is 28 characters!</span>
+            alert(authorFirstNameInput.getAttribute("title"));
             return;
         };
-    // console.log(authorFirstNameValue);
-    // console.log(authorLastNameValue);
-    // console.log(titleValue);
-    // console.log(pagesValue);
-    // console.log(ifReadValue);
-    //need to exit out if book already in library;
-    //need to remove all displayed books or sort and add new book
-    //need to clear form inputs.
     cardContainer.innerHTML = "";
     // addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
-    addBookToLibrary( authorFirstNameInput.value, authorLastNameInput.value, bookTitleInput.value, pagesInput.value, ifReadValue);
+    addBookToLibrary(authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
@@ -360,13 +361,6 @@ form.addEventListener("submit", (event) => {
     openCheck(modal);
 });
 
-//add event listener to all remove book buttons
-//convert to array
-//find how to get unique id from book on page
-//check related id with all books in library
-//when got match remove
-//think .filter would be best
-//then clear page,sort and display library on page
 
 let toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type");
 
@@ -417,20 +411,8 @@ function changeIfReadBook(event) {
 
 
 
-
-
-
-
 /*------------EXTRA STUFF-------------------*/
 
-
-//function getBookCover() {}
-
-//do capitalise when adding book to library or in get form data
-//that way can do on author and title string values in their variables
-//can do in form data func?
-
-//do i add a title capitalise func to just capitalise first word?
 
 function capitaliseAllWords(string) {
     if(typeof string !== "string") {
@@ -471,26 +453,9 @@ capitaliseAllWords("the girl who played with fire");
 /*----Form Validation helper funcs----*/
 
 
-//.change parameter to array/all text input variables
-//make into array if not and loop through
-//Do i just add variables and check each seperately then add the span if true?
-//for each input split and check if every word is below
-//if not add span element with message to the input
-//look at addBooksToLibrary to work out how to connect value to the html element
-
-//want array of values for validation but for input events want single variable
-
-//to add span would need input element as parameter and use input.value to check input
-//then you can add the span to that inputs as a sibling?
-//i have changed inputValue parameter to input
-// i have then refactored code in func to match
-
 //why is undefined if just add input without input.value for author and title?
 function checkInputWordLengths(inputValue) {
-    // console.log(input.textContent);
-    // let inputValue = input.value;
-    /*use split and then every with word length < 28*/
-    // console.log(inputValue);
+
     const wordsArray = inputValue.split(" ");
     // console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
@@ -500,25 +465,10 @@ function checkInputWordLengths(inputValue) {
         // console.log(true);
         return true
     }
-    // console.log(false);
-    // let invalidMessageSpan = document.createElement("span");
-        // invalidMessageSpan.addClassList("invalid-input");
-        // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
-        // input.insertAdjacentElement('afterend', invalidMessageSpan)
-            // <span class="invalid-input">Maximum word length is 28 characters!</span>
+    
      return false;
 }
 
-// checkInputWordLengths("ddddddddddddddddddd ddd ddd dddddddddddddddddddddddddddddddddddddddddd");
-// checkInputWordLengths("ssss sdfdfsdfd sdfdsfdsf sdfdsfs");
-// checkInputWordLengths(authorFirstNameInput);
-
-
-//function change display value to none when inputs contain 28+ word
-//so want to check length on input event firing
-//if an input contains 28+ word change to display:flex? or inline?
-//otherwise display:none
-//so add to inputs but have property of display: none;
 authorFirstNameInput.addEventListener("input", (event) => {
 
     if (checkInputWordLengths(authorFirstNameInput.value) === false) {
@@ -571,40 +521,12 @@ bookTitleInput.addEventListener("input", (event) => {
 })
 
 
-// let textInputs = document.querySelectorAll("input[type=text]");
-// textInputs.forEach(input => {
-//     input.addEventListener("input", (event) => {
-//         console.log(input.value);
-//             displayMaxWordLengthError(input);
-//         }
-//     )
-// })
 
-//  function displayMaxWordLengthError(textInput) {
-//     //  textInputs.forEach((textInput) => {
-//     console.log(textInput.id);
-//     console.log(textInput.value);
-//     // if(checkInputWordLengths(textInput.value) === false) {
-//     //             console.log(textInput.value);
-//     //     }
-
-//     if (checkInputWordLengths(textInput.value) === false) {
-//     console.log(false);
-//     authorFirstNameSpan.style.display = "inline";
-//     authorFirstNameInput.style.borderColor = "red";
-//     }
-//     else {
-//         // authorFirstNameSpan.style.display = "none"
-//         textInput.style.borderColor = "blue"
-//     };
-
-//     if (!textInput.value) {
-//         textInput.style.borderColor = "black";
-//     }
-// }
 
 
 /*-----------UNUSED CODE ---------------------*/
+
+
 
 // function capitaliseFirstWord(string) {
 //     if(typeof string !== "string") {
@@ -666,3 +588,43 @@ bookTitleInput.addEventListener("input", (event) => {
 // }
 
 // removeDuplicate(library);
+
+// let textInputs = document.querySelectorAll("input[type=text]");
+// textInputs.forEach(input => {
+//     input.addEventListener("input", (event) => {
+//         console.log(input.value);
+//             displayMaxWordLengthError(input);
+//         }
+//     )
+// })
+
+//  function displayMaxWordLengthError(textInput) {
+//     //  textInputs.forEach((textInput) => {
+//     console.log(textInput.id);
+//     console.log(textInput.value);
+//     // if(checkInputWordLengths(textInput.value) === false) {
+//     //             console.log(textInput.value);
+//     //     }
+
+//     if (checkInputWordLengths(textInput.value) === false) {
+//     console.log(false);
+//     authorFirstNameSpan.style.display = "inline";
+//     authorFirstNameInput.style.borderColor = "red";
+//     }
+//     else {
+//         // authorFirstNameSpan.style.display = "none"
+//         textInput.style.borderColor = "blue"
+//     };
+
+//     if (!textInput.value) {
+//         textInput.style.borderColor = "black";
+//     }
+// }
+
+
+// console.log(false);
+    // let invalidMessageSpan = document.createElement("span");
+        // invalidMessageSpan.addClassList("invalid-input");
+        // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
+        // input.insertAdjacentElement('afterend', invalidMessageSpan)
+            // <span class="invalid-input">Maximum word length is 28 characters!</span>
