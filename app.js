@@ -8,10 +8,6 @@ const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
-let authorFirstNameInput = document.querySelector("#author-first-name");
-let authorLastNameInput = document.querySelector("#author-last-name");
-let titleInput = document.querySelector("#title-input");
-let pagesInput = document.querySelector("#pages-input");
 
 
 // let authorValue = undefined;
@@ -115,26 +111,25 @@ closeButton.addEventListener("keydown", (event) => {
 //return anything?
 // Use capitalise function on all string variables
 
-function getFormData(event) {
-    event.preventDefault();
-    const formData = new FormData(form);
-    authorFirstNameValue = formData.get("author-first-name");
-    authorLastNameValue = formData.get("author-last-name");
-    titleValue = formData.get("title");
-    pagesValue = formData.get("pages");
-    // console.log(typeof pagesValue);
-    ifReadValue = formData.get("ifRead");
-    return
-}
+// function getFormData(event) {
+//     event.preventDefault();
+//     const formData = new FormData(form);
+//     authorFirstNameValue = formData.get("author-first-name");
+//     authorLastNameValue = formData.get("author-last-name");
+//     titleValue = formData.get("title");
+//     pagesValue = formData.get("pages");
+//     // console.log(typeof pagesValue);
+//     ifReadValue = formData.get("ifRead");
+//     return
+// }
 
 
 //SORT BOOK ALPHABETICALLY
 
 //sort authors surnames alphabetically
-//sort first name/initials
-//do i keep as author or split into first/initials and last names?
-//add first and last name inputs so cansort  properly?
-//last name, then first name then title
+//if 0 sort first name
+//if first names are 0 sort by title
+//so if zero for last names do first name check and so on
 //do i need localCompare?
 //nested sorts?
 function sortAlphabetically(array) {
@@ -300,6 +295,20 @@ function displayBooksOnPage(array) {
 
 }
 
+
+let authorFirstNameInput = document.querySelector("#author-first-name");
+let authorLastNameInput = document.querySelector("#author-last-name");
+let titleInput = document.querySelector("#title-input");
+let pagesInput = document.querySelector("#pages-input");
+
+let authorFirstNameSpan = document.querySelector("#author-first-name-span");
+let authorLastNameSpan = document.querySelector("#author-last-name-span");
+let bookTitleSpan = document.querySelector("#book-title-span");
+bookTitleSpan.style.display = "none";
+authorFirstNameSpan.style.display = "none";
+authorLastNameSpan.style.display = "none";
+
+
 displayBooksOnPage(library);
 
 //dont think both variables ending in input and value
@@ -308,17 +317,24 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
     console.log(event);
     const formData = new FormData(form);
-    let authorFirstNameValue = formData.get("author-first-name");
-    let authorLastNameValue = formData.get("author-last-name");
-    let titleValue = formData.get("title");
+    // let authorFirstNameValue = formData.get("author-first-name");
+    // let authorLastNameValue = formData.get("author-last-name");
+    // let titleValue = formData.get("title");
+    // let pagesValue = formData.get("pages");
+    let authorFirstNameValue = authorFirstNameInput.value;
+    let authorLastNameValue = authorLastNameInput.value;
+    let titleValue = titleInput.value;
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
-    // authorFirstNameValue = capitaliseAllWords(authorFirstNameValue);
     console.log(authorFirstNameInput.value);
+    console.log(authorLastNameInput.value);
+    console.log(titleInput.value);
+    console.log(pagesInput.value);
+
     console.log(authorFirstNameInput.getAttribute("title"));
-    if (checkInputWordLengths(authorFirstNameValue) === false ||
-        checkInputWordLengths(authorLastNameValue) === false ||
-        checkInputWordLengths(titleValue) === false) {
+    if (checkInputWordLengths(authorFirstNameInput.value) === false ||
+        checkInputWordLengths(authorLastNameInput.value) === false ||
+        checkInputWordLengths(titleInput.value) === false) {
             console.log("maximum word length is 28");
             // let invalidMessageSpan = document.createElement("span");
             // invalidMessageSpan.addClassList("invalid-input");
@@ -335,7 +351,8 @@ form.addEventListener("submit", (event) => {
     //need to remove all displayed books or sort and add new book
     //need to clear form inputs.
     cardContainer.innerHTML = "";
-    addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
+    // addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
+    addBookToLibrary( authorFirstNameInput.value, authorLastNameInput.value, titleInput.value, pagesInput.value, ifReadValue);
     form.reset();
     sortAlphabetically(library);
     displayBooksOnPage(library);
@@ -355,7 +372,7 @@ let toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type"
 
 let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
 const bookCards = document.querySelectorAll(".card");
-console.log(bookCards);
+// console.log(bookCards);
 
 
 
@@ -450,23 +467,6 @@ capitaliseAllWords("J.r.R. tolkein.");
 capitaliseAllWords("the girl who played with fire");
 
 
-function capitaliseFirstWord(string) {
-    if(typeof string !== "string") {
-        // console.log("not a string");
-        return "not a string"
-    }
-    if(string.length === 1) {
-        return string.toUpperCase();
-    }
-    let firstLetter = string.slice(0,1).toUpperCase();
-    let restOfWord = string.slice(1).toLowerCase();
-    let capitalisedWord = firstLetter + restOfWord;
-    console.log(`capitalise first word output is: ${capitalisedWord}`);
-    return capitalisedWord;
-}
-
-capitaliseFirstWord("the girl who played with fire");
-
 
 /*----Form Validation helper funcs----*/
 
@@ -485,21 +485,22 @@ capitaliseFirstWord("the girl who played with fire");
 //i have changed inputValue parameter to input
 // i have then refactored code in func to match
 
+//why is undefined if just add input without input.value for author and title?
 function checkInputWordLengths(inputValue) {
     // console.log(input.textContent);
     // let inputValue = input.value;
     /*use split and then every with word length < 28*/
-    // console.log(inputValue);
+    console.log(inputValue);
     const wordsArray = inputValue.split(" ");
     console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
 
     
     if (wordsArray.every(isBelowMaxWordLength)) {
-        console.log(true);
+        // console.log(true);
         return true
     }
-    console.log(false);
+    // console.log(false);
     // let invalidMessageSpan = document.createElement("span");
         // invalidMessageSpan.addClassList("invalid-input");
         // invalidMessageSpan.textContent = "Maximum word length is 28 characters!";
@@ -518,20 +519,73 @@ function checkInputWordLengths(inputValue) {
 //if an input contains 28+ word change to display:flex? or inline?
 //otherwise display:none
 //so add to inputs but have property of display: none;
-let textInputs = document.querySelectorAll("input[type=text]");
-textInputs.forEach(input => {
-    input.addEventListener("input", displayMaxWordLengthError)
-})
+authorFirstNameInput.addEventListener("input", (event) => {
+    console.log(event);
+    console.log(authorFirstNameInput.value);
+    console.log(checkInputWordLengths(authorFirstNameInput.value));
+    console.log(event.target.id);
 
- function displayMaxWordLengthError(array) {
-     array.forEach((textInput) => {
-        if(checkInputWordLengths(textInput) === false) {
-            console.log(textInput);
-        }}
-     )}
+    if (checkInputWordLengths(authorFirstNameInput.value) === false) {
+        console.log(false);
+        authorFirstNameSpan.style.display = "inline";
+        authorFirstNameInput.style.borderColor = "red";
+    }
+    else {
+        authorFirstNameSpan.style.display = "none"
+        authorFirstNameInput.style.borderColor = "blue"
+    };
+
+    if (!authorFirstNameInput.value) {
+        authorFirstNameInput.style.borderColor = "black";
+    }
+
+    // authorFirstNameInput.style.borderColor = "blue";
+    // console.log(authorFirstNameInput.validity);
+    // element.setCustomValidity("Maximum word length is 28 characters!")
+
+    // element.setCustomValidity('');
+})
+// let textInputs = document.querySelectorAll("input[type=text]");
+// textInputs.forEach(input => {
+//     input.addEventListener("input", (event) => {
+//             displayMaxWordLengthError(input);
+//         }
+//     )
+// })
+
+ function displayMaxWordLengthError(textInput) {
+    //  textInputs.forEach((textInput) => {
+        console.log(textInput.id);
+            if(checkInputWordLengths(textInput.value) === false) {
+                console.log(textInput.value);
+            }
+
+        // if(textInput.id === "author-first-name") {
+        //    
+        // }
+        // }
+    //  )
+    }
 
 
 /*-----------UNUSED CODE ---------------------*/
+
+// function capitaliseFirstWord(string) {
+//     if(typeof string !== "string") {
+//         // console.log("not a string");
+//         return "not a string"
+//     }
+//     if(string.length === 1) {
+//         return string.toUpperCase();
+//     }
+//     let firstLetter = string.slice(0,1).toUpperCase();
+//     let restOfWord = string.slice(1).toLowerCase();
+//     let capitalisedWord = firstLetter + restOfWord;
+//     console.log(`capitalise first word output is: ${capitalisedWord}`);
+//     return capitalisedWord;
+// }
+
+// capitaliseFirstWord("the girl who played with fire");
 
 //REMOVE DUPLICATE HELPER FUNCTION
 
