@@ -9,12 +9,6 @@ const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
 
-
-// let authorValue = undefined;
-// let titleValue = undefined;
-// let pagesValue = undefined;
-// let ifReadValue = undefined;
-
 let library = []
 
 function Book(authorFirstName, authorLastName, title, pages, ifRead) {
@@ -27,7 +21,6 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
     this.authorLastName = authorLastName;
     this.title = title;
     this.pages = pages;
-    //Does id stay the same?
     this.id = crypto.randomUUID();
     this.ifRead = ifRead;
     this.sayIfRead = function sayIfRead() {
@@ -52,15 +45,11 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
     this.toggleIfRead = function() {
         if(ifRead.toLowerCase() === "yes" || 
             ifRead.toLowerCase() === "y") {
-            console.log("ifRead = yes")
             ifRead = "No"
-            console.log(ifRead);
             return ifRead
         } else if (ifRead.toLowerCase() === "no" || 
             ifRead.toLowerCase() === "n") {
-            console.log("ifRead = no")
             ifRead = "Yes";
-            console.log(ifRead);
             return ifRead
         }
         else
@@ -108,21 +97,6 @@ closeButton.addEventListener("keydown", (event) => {
     }
 })
 
-//return anything?
-// Use capitalise function on all string variables
-
-// function getFormData(event) {
-//     event.preventDefault();
-//     const formData = new FormData(form);
-//     authorFirstNameValue = formData.get("author-first-name");
-//     authorLastNameValue = formData.get("author-last-name");
-//     titleValue = formData.get("title");
-//     pagesValue = formData.get("pages");
-//     // console.log(typeof pagesValue);
-//     ifReadValue = formData.get("ifRead");
-//     return
-// }
-
 
 //SORT BOOK ALPHABETICALLY
 
@@ -133,24 +107,79 @@ closeButton.addEventListener("keydown", (event) => {
 //so if zero for last names do first name check and so on
 //do i need localCompare?
 //nested sorts?
+//map mutates library so author is perma changed
+//also now the sort alphabetically doesn't work
 
-function cleanWord(arrayOfObjects) {
+function cleanWordForSorting(arrayOfObjects) {
     //create new array of objects with property values only containing letters and numbers
-    arrayOfObjects.forEach((object) => {
-        for (const property in object) {
+    let characterToRemove = /[^A-Za-z0-9\s]/g;
+
+    let cleanedArrayOfObjects = arrayOfObjects.map((object) => {
+        // console.log(object.authorFirstName);
+        // console.log(object.authorLastName);
+        // console.log(object.title);
+        let cleanedFirstName = object.authorFirstName.replace(characterToRemove, "");
+        let cleanedLastName = object.authorLastName.replace(characterToRemove, "");
+        let cleanedTitle = object.title.replace(characterToRemove, "");
+        console.log(cleanedFirstName);
+        console.log(cleanedLastName);
+        console.log(cleanedTitle);
+
+        return {
+            ...object,
+            authorFirstName: cleanedFirstName,
+            authorLastName: cleanedLastName,
+            title: cleanedTitle
+        }
+        
+        // console.log(Object.keys(object));
+            for (const property in object) {
+            // console.log(object[property]);
             //act on string property values
             //remove all characters except letters and numbers?
             //replace it property value with cleaned value in new array of objects
-            if(typeof property === "string") {
-                property.split(" ");
+            if(property === "authorFirstName" ||
+               property === "authorLastName" ||
+               property === "title") {
+                    // if(typeof object[property] === "string") {
+                        console.log(object[property]);
+                        
+                        let cleanedWord = object[property].replace(characterToRemove, "");
+                        // console.log(cleanedWord);
+                        // console.log("blah blah blah");
+                        // return cleanedWord;
+                        // object[property] = cleanedWord;
+                        // console.log(object[property]);
+                    }
+            // console.log(object[property]);
+            // console.log(typeof object[property]);
+            
             }
-        }
+            return object;
+        //    }
     })
+    console.log(cleanedArrayOfObjects);
+    console.log(library);
+    // cleanedArrayOfObjects.forEach((object) => {
+    //     console.log(object);
+    //     for (const property in object) {
+    //         console.log(property);
+    //         console.log(object[property]);
+    //     }
+    // })
+    return cleanedArrayOfObjects;
 }
+
+// let cleanedArrayOfObjects = []
+// cleanedArrayOfObjects = cleanWordForSorting(library);
+// console.log(library);
+
+
 
 function sortAlphabetically(arrayOfObjects) {
     //sort authors
     // console.log(array.book.author);
+    
     console.log(arrayOfObjects);
     arrayOfObjects.sort((a, b) =>
         // console.log(typeof a);
@@ -201,7 +230,7 @@ function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead)
     let currentBook = new Book( authorFirstName, authorLastName, title, pages, ifRead);
     //Display Value Correctly
     // console.log(typeof currentBook.pages);
-    console.log(currentBook.author);
+    // console.log(currentBook.author);
     currentBook.ifRead = currentBook.sayIfRead();
 
     library.push(currentBook);
@@ -222,7 +251,9 @@ addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y"
 
 addBookToLibrary("J.r.r.", "tolkien", "the fellowship of the ring", 448, "no");
 
-sortAlphabetically(library);
+// sortAlphabetically(library);
+
+cleanWordForSorting(library);
 
 
 //loop through library
@@ -441,7 +472,7 @@ function capitaliseAllWords(string) {
 
     }
     sortedArray = sortedArray.join(" ");
-    console.log(`capitilise all words output is: ${sortedArray}`)
+    // console.log(`capitilise all words output is: ${sortedArray}`)
     return sortedArray
 }
 
@@ -526,6 +557,21 @@ bookTitleInput.addEventListener("input", (event) => {
 
 /*-----------UNUSED CODE ---------------------*/
 
+
+//return anything?
+// Use capitalise function on all string variables
+
+// function getFormData(event) {
+//     event.preventDefault();
+//     const formData = new FormData(form);
+//     authorFirstNameValue = formData.get("author-first-name");
+//     authorLastNameValue = formData.get("author-last-name");
+//     titleValue = formData.get("title");
+//     pagesValue = formData.get("pages");
+//     // console.log(typeof pagesValue);
+//     ifReadValue = formData.get("ifRead");
+//     return
+// }
 
 
 // function capitaliseFirstWord(string) {
