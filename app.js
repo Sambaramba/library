@@ -158,8 +158,8 @@ function cleanWordForSorting(arrayOfObjects) {
             return object;
         //    }
     })
-    console.log(cleanedArrayOfObjects);
-    console.log(library);
+    // console.log(cleanedArrayOfObjects);
+    // console.log(library);
     // cleanedArrayOfObjects.forEach((object) => {
     //     console.log(object);
     //     for (const property in object) {
@@ -179,6 +179,8 @@ function cleanWordForSorting(arrayOfObjects) {
 function sortAlphabetically(arrayOfObjects) {
     //sort authors
     // console.log(array.book.author);
+    let cleanedArrayOfObjects = cleanWordForSorting(arrayOfObjects);
+    console.log(cleanedArrayOfObjects);
     
     console.log(arrayOfObjects);
     arrayOfObjects.sort((a, b) =>
