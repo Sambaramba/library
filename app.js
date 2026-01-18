@@ -131,42 +131,7 @@ function cleanWordForSorting(arrayOfObjects) {
             authorLastName: cleanedLastName,
             title: cleanedTitle
         }
-        
-        // console.log(Object.keys(object));
-            for (const property in object) {
-            // console.log(object[property]);
-            //act on string property values
-            //remove all characters except letters and numbers?
-            //replace it property value with cleaned value in new array of objects
-            if(property === "authorFirstName" ||
-               property === "authorLastName" ||
-               property === "title") {
-                    // if(typeof object[property] === "string") {
-                        console.log(object[property]);
-                        
-                        let cleanedWord = object[property].replace(characterToRemove, "");
-                        // console.log(cleanedWord);
-                        // console.log("blah blah blah");
-                        // return cleanedWord;
-                        // object[property] = cleanedWord;
-                        // console.log(object[property]);
-                    }
-            // console.log(object[property]);
-            // console.log(typeof object[property]);
-            
-            }
-            return object;
-        //    }
     })
-    // console.log(cleanedArrayOfObjects);
-    // console.log(library);
-    // cleanedArrayOfObjects.forEach((object) => {
-    //     console.log(object);
-    //     for (const property in object) {
-    //         console.log(property);
-    //         console.log(object[property]);
-    //     }
-    // })
     return cleanedArrayOfObjects;
 }
 
@@ -558,6 +523,41 @@ bookTitleInput.addEventListener("input", (event) => {
 
 
 /*-----------UNUSED CODE ---------------------*/
+
+
+
+//--------code taken out of clean word func-------------//
+
+// console.log(Object.keys(object));
+            // for (const property in object) {
+            // console.log(object[property]);
+            //act on string property values
+            //remove all characters except letters and numbers?
+            //replace it property value with cleaned value in new array of objects
+            // if(property === "authorFirstName" ||
+            //    property === "authorLastName" ||
+            //    property === "title") {
+                    // if(typeof object[property] === "string") {
+                        // console.log(object[property]);
+                        
+                        // let cleanedWord = object[property].replace(characterToRemove, "");
+                        // console.log(cleanedWord);
+                        // console.log("blah blah blah");
+                        // return cleanedWord;
+                        // object[property] = cleanedWord;
+                        // console.log(object[property]);
+                    // }
+            // console.log(object[property]);
+            // console.log(typeof object[property]);
+            
+            // }
+                        // return object;
+        //    }
+
+//------------------------------------------------------//
+
+
+
 
 
 //return anything?
