@@ -62,9 +62,9 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
 
 function openCheck(modal) {
   if (modal.open) {
-    console.log("modal open");
+    // console.log("modal open");
   } else {
-    console.log("modal closed");
+    // console.log("modal closed");
   }
 }
 
@@ -74,7 +74,7 @@ newBookButton.addEventListener("click", () => {
 })
 
 newBookButton.addEventListener("keydown", (event) => {
-    console.log(event.key);
+    // console.log(event.key);
     if(event.key === "Enter" && newBookButton.focus()) {
         modal.showModal();
         openCheck(modal);
@@ -88,7 +88,7 @@ closeButton.addEventListener("click", () => {
 })
 
 closeButton.addEventListener("keydown", (event) => {
-    console.log(event.key);
+    // console.log(event.key);
     if(event.key === "Escape" ||
         (event.key ==="Enter" && closeButton.focus())
     ) {
@@ -110,67 +110,63 @@ closeButton.addEventListener("keydown", (event) => {
 //map mutates library so author is perma changed
 //also now the sort alphabetically doesn't work
 
-function cleanWordForSorting(arrayOfObjects) {
-    //create new array of objects with property values only containing letters and numbers
+
+
+function cleanString(string) {
+
+    if(typeof string !== "string") {
+        console.log(`${string} is not a string`);
+        return;
+    }
+    console.log(string);
     let characterToRemove = /[^A-Za-z0-9\s]/g;
-
-    let cleanedArrayOfObjects = arrayOfObjects.map((object) => {
-        // console.log(object.authorFirstName);
-        // console.log(object.authorLastName);
-        // console.log(object.title);
-        let cleanedFirstName = object.authorFirstName.replace(characterToRemove, "");
-        let cleanedLastName = object.authorLastName.replace(characterToRemove, "");
-        let cleanedTitle = object.title.replace(characterToRemove, "");
-        console.log(cleanedFirstName);
-        console.log(cleanedLastName);
-        console.log(cleanedTitle);
-
-        return {
-            ...object,
-            authorFirstName: cleanedFirstName,
-            authorLastName: cleanedLastName,
-            title: cleanedTitle
-        }
-    })
-    return cleanedArrayOfObjects;
+    let cleanedString = string.replace(characterToRemove, "").toLowerCase();
+    console.log(cleanedString);
+    return cleanedString;
 }
+cleanString("GoBbledygook iS-not-goOd");
 
 // let cleanedArrayOfObjects = []
 // cleanedArrayOfObjects = cleanWordForSorting(library);
 // console.log(library);
 
-
+//might be better to clean the string for each relevant property value and save in var
 
 function sortAlphabetically(arrayOfObjects) {
     //sort authors
     // console.log(array.book.author);
-    let cleanedArrayOfObjects = cleanWordForSorting(arrayOfObjects);
-    console.log(cleanedArrayOfObjects);
+    // let cleanedArrayOfObjects = cleanWordForSorting(arrayOfObjects);
+    // console.log(cleanedArrayOfObjects);
     
-    console.log(arrayOfObjects);
-    arrayOfObjects.sort((a, b) =>
+    // console.log(arrayOfObjects);
+    // arrayOfObjects.sort((a, b) =>
         // console.log(typeof a);
-        a.author.toLowerCase().localeCompare(b.author.toLowerCase())
-    );
+    //     a.author.toLowerCase().localeCompare(b.author.toLowerCase())
+    // );
+    // cleanedArrayOfObjects.forEach((object) => {
+    //     console.log(object);
+    // })
     
     //then sort book titles if author has multiple
     arrayOfObjects.sort((a, b) => {
-        const authorA = a.author.toLowerCase();
-        const authorB = b.author.toLowerCase();
-        const titleA = a.title.toLowerCase();
-        const titleB = b.title.toLowerCase();
-        if(authorA.localeCompare(authorB) !== 0) {
-            // console.log(a.author);
-            // console.log(b.author);
-            console.log("not the same");
-            return authorA ? 1 : -1;
+        const firstNameA = cleanString(a.authorFirstName);
+        const firstNameB = cleanString(b.authorFirstName);
+        const lastNameA = cleanString(a.authorLastName);
+        const lastNameB = cleanString(b.authorLastName);
+        const titleA = cleanString(a.title);
+        const titleB = cleanString(b.title);
+        if(lastNameA < lastNameB) {
+
+            return -1
         }
-        else if (titleA.localeCompare(titleB) < 0) {
-            return -1;
+        if (lastNameA > lastNameB) {
+            return 1;
         }
-        return 1;
+        return 0;
     });
+    console.log(arrayOfObjects);
     // console.log(library);
+    //if i return cleaned array of objects it could cause issues with first and last names and title when displaying
     return arrayOfObjects;
     
 };
@@ -218,9 +214,10 @@ addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y"
 
 addBookToLibrary("J.r.r.", "tolkien", "the fellowship of the ring", 448, "no");
 
-// sortAlphabetically(library);
 
-cleanWordForSorting(library);
+// cleanWordForSorting(library);
+
+sortAlphabetically(library);
 
 
 //loop through library
@@ -524,7 +521,27 @@ bookTitleInput.addEventListener("input", (event) => {
 
 /*-----------UNUSED CODE ---------------------*/
 
+// function cleanWordForSorting(arrayOfObjects) {
+//     //create new array of objects with property values only containing letters and numbers
+//     let characterToRemove = /[^A-Za-z0-9\s]/g;
 
+//     let cleanedArrayOfObjects = arrayOfObjects.map((object) => {
+//         let cleanedFirstName = object.authorFirstName.replace(characterToRemove, "");
+//         let cleanedLastName = object.authorLastName.replace(characterToRemove, "");
+//         let cleanedTitle = object.title.replace(characterToRemove, "");
+//         console.log(cleanedFirstName);
+//         console.log(cleanedLastName);
+//         console.log(cleanedTitle);
+
+//         return {
+//             ...object,
+//             authorFirstName: cleanedFirstName,
+//             authorLastName: cleanedLastName,
+//             title: cleanedTitle
+//         }
+//     })
+//     return cleanedArrayOfObjects;
+// }
 
 //--------code taken out of clean word func-------------//
 
