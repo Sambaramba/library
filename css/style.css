@@ -260,6 +260,10 @@ form > div:last-of-type > :first-child {
   flex-direction: column;
 }
 
+input:not([type="radio"]) {
+  padding: 0 0.3875rem;
+}
+
 input:not([type="radio"]):user-valid {
   border-color: blue;
 }
@@ -274,6 +278,12 @@ input:not([type="radio"]):user-invalid {
 
 input:not([type="radio"]):user-invalid:focus {
   border-color: red;
+}
+
+.invalid-input {
+  margin-top: 0.5rem;
+  color: red;
+  /* display: none; */
 }
 
 form > :first-child p {
@@ -389,12 +399,6 @@ form > button {
   padding: 0.25rem 0.375rem;
   height: 2.25rem;
   width: 2rem;
-}
-
-.invalid-input {
-  margin-top: 0.5rem;
-  color: red;
-
 }
 
 /* input[type="text"] {
