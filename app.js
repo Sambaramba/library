@@ -116,36 +116,19 @@ function cleanString(string) {
 
     if(typeof string !== "string") {
         console.log(`${string} is not a string`);
-        return;
+        return "";
     }
-    console.log(string);
+    
     let characterToRemove = /[^A-Za-z0-9\s]/g;
-    let cleanedString = string.replace(characterToRemove, "").toLowerCase();
-    console.log(cleanedString);
+    let cleanedString = string.replace(characterToRemove, "").toLowerCase().trim();
     return cleanedString;
 }
 cleanString("GoBbledygook iS-not-goOd");
 
-// let cleanedArrayOfObjects = []
-// cleanedArrayOfObjects = cleanWordForSorting(library);
-// console.log(library);
 
-//might be better to clean the string for each relevant property value and save in var
+
 
 function sortAlphabetically(arrayOfObjects) {
-    //sort authors
-    // console.log(array.book.author);
-    // let cleanedArrayOfObjects = cleanWordForSorting(arrayOfObjects);
-    // console.log(cleanedArrayOfObjects);
-    
-    // console.log(arrayOfObjects);
-    // arrayOfObjects.sort((a, b) =>
-        // console.log(typeof a);
-    //     a.author.toLowerCase().localeCompare(b.author.toLowerCase())
-    // );
-    // cleanedArrayOfObjects.forEach((object) => {
-    //     console.log(object);
-    // })
     
     //then sort book titles if author has multiple
     arrayOfObjects.sort((a, b) => {
@@ -155,18 +138,22 @@ function sortAlphabetically(arrayOfObjects) {
         const lastNameB = cleanString(b.authorLastName);
         const titleA = cleanString(a.title);
         const titleB = cleanString(b.title);
-        if(lastNameA < lastNameB) {
 
-            return -1
-        }
-        if (lastNameA > lastNameB) {
-            return 1;
-        }
+        // Compare last names
+        if(lastNameA < lastNameB) {return -1};
+        if (lastNameA > lastNameB) {return 1};
+        
+        // Compare first names if last names are the same
+        if (firstNameA < firstNameB) {return -1};
+        if (firstNameA > firstNameB) {return 1};
+        
+        // Compare titles if both names are the same
+        if (titleA < titleB) {return -1};
+        if (titleA > titleB) {return 1};
+     
         return 0;
+
     });
-    console.log(arrayOfObjects);
-    // console.log(library);
-    //if i return cleaned array of objects it could cause issues with first and last names and title when displaying
     return arrayOfObjects;
     
 };
@@ -327,7 +314,7 @@ displayBooksOnPage(library);
 //do i add form data code into function with the checklength func as helper?
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    console.log(event);
+    // console.log(event);
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
     let authorLastNameValue = formData.get("author-last-name");
