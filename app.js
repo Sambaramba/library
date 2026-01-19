@@ -1,16 +1,16 @@
-
 const form = document.querySelector("#book-form");
 const newBookButton = document.querySelector("#new-book-button");
-//add focus on new button on page load.
+//focus new button on page load
 newBookButton.focus();
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
-
+//empty array to store books
 let library = []
 
+//book constructor to add built in properties
 function Book(authorFirstName, authorLastName, title, pages, ifRead) {
 
     if (!new.target) {
@@ -62,9 +62,9 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
 
 function openCheck(modal) {
   if (modal.open) {
-    // console.log("modal open");
+    console.log("modal open");
   } else {
-    // console.log("modal closed");
+    console.log("modal closed");
   }
 }
 
@@ -74,7 +74,6 @@ newBookButton.addEventListener("click", () => {
 })
 
 newBookButton.addEventListener("keydown", (event) => {
-    // console.log(event.key);
     if(event.key === "Enter" && newBookButton.focus()) {
         modal.showModal();
         openCheck(modal);
@@ -88,7 +87,6 @@ closeButton.addEventListener("click", () => {
 })
 
 closeButton.addEventListener("keydown", (event) => {
-    // console.log(event.key);
     if(event.key === "Escape" ||
         (event.key ==="Enter" && closeButton.focus())
     ) {
@@ -98,39 +96,21 @@ closeButton.addEventListener("keydown", (event) => {
 })
 
 
-//SORT BOOK ALPHABETICALLY
-
-//clean values first
-//sort authors surnames alphabetically
-//if 0 sort first name
-//if first names are 0 sort by title
-//so if zero for last names do first name check and so on
-//do i need localCompare?
-//nested sorts?
-//map mutates library so author is perma changed
-//also now the sort alphabetically doesn't work
-
-
-
 function cleanString(string) {
-
+    
     if(typeof string !== "string") {
         console.log(`${string} is not a string`);
         return "";
     }
-    
+
     let characterToRemove = /[^A-Za-z0-9\s]/g;
     let cleanedString = string.replace(characterToRemove, "").toLowerCase().trim();
     return cleanedString;
 }
-cleanString("GoBbledygook iS-not-goOd");
-
-
 
 
 function sortAlphabetically(arrayOfObjects) {
     
-    //then sort book titles if author has multiple
     arrayOfObjects.sort((a, b) => {
         const firstNameA = cleanString(a.authorFirstName);
         const firstNameB = cleanString(b.authorFirstName);
@@ -154,6 +134,8 @@ function sortAlphabetically(arrayOfObjects) {
         return 0;
 
     });
+
+    //Then  return sorted array of objects
     return arrayOfObjects;
     
 };
@@ -173,65 +155,32 @@ function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead)
     for (const element of library) {
         if (title === element.title && author === element.author) {
             console.log("book is already in library");
-            // alert("book is already in library");
+            alert("book is already in library");
             return "is duplicate"
         }
     }
+    //create new book instance with parameters
     let currentBook = new Book( authorFirstName, authorLastName, title, pages, ifRead);
-    //Display Value Correctly
-    // console.log(typeof currentBook.pages);
-    // console.log(currentBook.author);
-    currentBook.ifRead = currentBook.sayIfRead();
 
+    //Display Value Correctly
+    //Do i still need this?
+    currentBook.ifRead = currentBook.sayIfRead();
+    
+    //add book to library
     library.push(currentBook);
     
-    return
+    return;
 }
-
-
-
-
-addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
-
-addBookToLibrary("Joesph", "Heller", "Catch 22", 443, "No", library)
-
-addBookToLibrary("Steig", "Larsson", "The Girl Who Played With Fire", 576, "YES");
-
-addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
-
-addBookToLibrary("J.r.r.", "tolkien", "the fellowship of the ring", 448, "no");
-
-
-// cleanWordForSorting(library);
-
-sortAlphabetically(library);
-
-
-//loop through library
-//for each book
-//create new div with .card class attached
-//add input values to author,book title, no of pages, have you read the book?
-//call getBookCover() to get book cover and display in first column
-// display other name and values in rest of grid
-//add to #main-container;
 
 
 
 function displayBooksOnPage(array) {
     
     // sortAlphabetically(array);
-
-    // let authorLabel = "Author:";
-    // let titleLabel = "Title:";
-    // let pagesLabel = "No of pages:";
-    // let ifReadLabel = "Have you read this book?";
        
     array.forEach((book) => {
         const cardDiv = document.createElement('div');
         cardDiv.classList.add("card");
-        //does this link book to card?
-        //yes it does
-        //check its id against library and exit out if duplicate
         cardDiv.id = `id-${book.id}`;
         
         const authorDisplayDiv = document.createElement('div')
@@ -240,7 +189,6 @@ function displayBooksOnPage(array) {
         authorDisplayLabel.textContent = `Author:`;
         const authorDisplayValue = document.createElement('span');
         authorDisplayValue.textContent = `${book.author}`;
-        // authorDisplayValue.textContent = `${book.authorFirstName}  ${book.authorLastName}`;
         authorDisplayDiv.appendChild(authorDisplayLabel);
         authorDisplayDiv.appendChild(authorDisplayValue);
         cardDiv.appendChild(authorDisplayDiv);
@@ -308,22 +256,15 @@ authorFirstNameSpan.style.display = "none";
 authorLastNameSpan.style.display = "none";
 
 
-displayBooksOnPage(library);
 
-//dont think both variables ending in input and value
-//do i add form data code into function with the checklength func as helper?
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    // console.log(event);
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
     let authorLastNameValue = formData.get("author-last-name");
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
     let ifReadValue = formData.get("if-read");
-    // let authorFirstNameValue = authorFirstNameInput.value;
-    // let authorLastNameValue = authorLastNameInput.value;
-    // let titleValue = bookTitleInput.value;
 
     console.log(authorFirstNameInput.getAttribute("title"));
     if (checkInputWordLengths(authorFirstNameValue) === false ||
@@ -334,7 +275,6 @@ form.addEventListener("submit", (event) => {
             return;
         };
     cardContainer.innerHTML = "";
-    // addBookToLibrary( authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
     addBookToLibrary(authorFirstNameValue, authorLastNameValue, titleValue, pagesValue, ifReadValue);
     form.reset();
     sortAlphabetically(library);
@@ -348,7 +288,6 @@ let toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type"
 
 let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
 const bookCards = document.querySelectorAll(".card");
-// console.log(bookCards);
 
 
 
@@ -427,8 +366,7 @@ function capitaliseAllWords(string) {
     return sortedArray
 }
 
-capitaliseAllWords("J.r.R. tolkein.");
-capitaliseAllWords("the girl who played with fire");
+
 
 
 
@@ -485,6 +423,8 @@ authorLastNameInput.addEventListener("input", (event) => {
     }
 })
 
+
+//add pattern validation check to stop changing border colour when invalid
 bookTitleInput.addEventListener("input", (event) => {
 
     if (checkInputWordLengths(bookTitleInput.value) === false) {
@@ -507,6 +447,28 @@ bookTitleInput.addEventListener("input", (event) => {
 
 
 /*-----------UNUSED CODE ---------------------*/
+
+//------------------function test values--------------------//
+
+// addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+
+// addBookToLibrary("Joesph", "Heller", "Catch 22", 443, "No", library)
+
+// addBookToLibrary("Steig", "Larsson", "The Girl Who Played With Fire", 576, "YES");
+
+// addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
+
+// addBookToLibrary("J.r.r.", "tolkien", "the fellowship of the ring", 448, "no");
+
+// sortAlphabetically(library);
+// cleanWordForSorting(library);
+
+// displayBooksOnPage(library);
+
+// cleanString("GoBbledygook iS-not-goOd");
+
+// capitaliseAllWords("J.r.R. tolkein.");
+// capitaliseAllWords("the girl who played with fire");
 
 // function cleanWordForSorting(arrayOfObjects) {
 //     //create new array of objects with property values only containing letters and numbers
