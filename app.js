@@ -373,6 +373,25 @@ function capitaliseAllWords(string) {
 /*----Form Validation helper funcs----*/
 
 
+function checkIfValidInputValue(inputValue) {
+    let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+    console.log(validPattern.test(inputValue));
+    let validPatternCheckResult = validPattern.test(inputValue)
+    console.log(validPatternCheckResult);
+
+    const wordsArray = inputValue.split(" ");
+    // console.log(wordsArray);
+    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
+
+    
+    if (wordsArray.every(isBelowMaxWordLength) && validInputCheckResult) {
+        // console.log(true);
+        return true
+    }
+    
+     return false;
+}
+
 function checkIfValidInputPattern(inputValue) {
     let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
     console.log(validPattern.test(inputValue));
@@ -382,36 +401,33 @@ function checkIfValidInputPattern(inputValue) {
 //why is undefined if just add input without input.value for author and title?
 function checkInputWordLengths(inputValue) {
     
-    const wordsArray = inputValue.split(" ");
-    // console.log(wordsArray);
-    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
-
     
-    if (wordsArray.every(isBelowMaxWordLength)) {
-        // console.log(true);
-        return true
-    }
-    
-     return false;
 }
 
 authorFirstNameInput.addEventListener("input", (event) => {
-
-    checkIfValidInputPattern(authorFirstNameInput.value)
-
-    if (checkInputWordLengths(authorFirstNameInput.value) === false) {
-        console.log(false);
-        authorFirstNameSpan.style.display = "inline";
-        authorFirstNameInput.style.borderColor = "red";
+    
+    //change border colour if invalid
+    if (!checkIfValidInputPattern(authorFirstNameInput.value) &&
+        !checkInputWordLengths(authorFirstNameInput.value)) {
+            authorFirstNameInput.style.borderColor = "red";
+    //if valid
+    } else {
+            authorFirstNameInput.style.borderColor = "blue";
     }
-    else {
-        authorFirstNameSpan.style.display = "none"
-        authorFirstNameInput.style.borderColor = "blue"
-    };
-
+    //if input is empty
     if (!authorFirstNameInput.value) {
         authorFirstNameInput.style.borderColor = "black";
     }
+    
+    //display error message if any words are over 28 characters long
+    if (checkInputWordLengths(authorFirstNameInput.value === false)) {
+        console.log(false);
+        authorFirstNameSpan.style.display = "inline";
+    }
+    //otherwise hide the message span
+    else {
+        authorFirstNameSpan.style.display = "none"
+    };
 })
 
 authorLastNameInput.addEventListener("input", (event) => {
