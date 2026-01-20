@@ -271,7 +271,7 @@ form.addEventListener("submit", (event) => {
         checkInputWordLengths(authorLastNameValue) === false ||
         checkInputWordLengths(titleValue) === false) {
             console.log("maximum word length is 28");
-            alert(authorFirstNameInput.getAttribute("title"));
+            // alert(authorFirstNameInput.getAttribute("title"));
             return;
         };
     cardContainer.innerHTML = "";
@@ -373,9 +373,15 @@ function capitaliseAllWords(string) {
 /*----Form Validation helper funcs----*/
 
 
+function checkIfValidInputPattern(inputValue) {
+    let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+    console.log(validPattern.test(inputValue));
+    return validPattern.test(inputValue);
+}
+
 //why is undefined if just add input without input.value for author and title?
 function checkInputWordLengths(inputValue) {
-
+    
     const wordsArray = inputValue.split(" ");
     // console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
@@ -390,6 +396,8 @@ function checkInputWordLengths(inputValue) {
 }
 
 authorFirstNameInput.addEventListener("input", (event) => {
+
+    checkIfValidInputPattern(authorFirstNameInput.value)
 
     if (checkInputWordLengths(authorFirstNameInput.value) === false) {
         console.log(false);
