@@ -1,14 +1,40 @@
+//=====================CONSTANTS==============================
+
+
+
+//=========================STATE==============================
+
+//empty array to store books
+let library = []
+
+//==================DOM ELEMENTS============================
+
 const form = document.querySelector("#book-form");
 const newBookButton = document.querySelector("#new-book-button");
-//focus new button on page load
-newBookButton.focus();
 const modal = document.querySelector("#modal");
 const closeButton = document.querySelector("#close-button");
 const addBookButton = document.querySelector("#add-book-button");
 const cardContainer = document.querySelector("#card-container");
 
-//empty array to store books
-let library = []
+const authorFirstNameInput = document.querySelector("#author-first-name");
+const authorLastNameInput = document.querySelector("#author-last-name");
+const bookTitleInput = document.querySelector("#title-input");
+const pagesInput = document.querySelector("#pages-input");
+
+const authorFirstNameSpan = document.querySelector("#author-first-name-span");
+const authorLastNameSpan = document.querySelector("#author-last-name-span");
+const bookTitleSpan = document.querySelector("#book-title-span");
+// bookTitleSpan.style.display = "none";
+// authorFirstNameSpan.style.display = "none";
+// authorLastNameSpan.style.display = "none";
+
+const toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type");
+
+const removeBookButtons = document.querySelectorAll(".card button:last-of-type");
+const bookCards = document.querySelectorAll(".card");
+
+
+//====================DATA/MODELS=============================
 
 //book constructor to add built in properties
 function Book(authorFirstName, authorLastName, title, pages, ifRead) {
@@ -58,6 +84,8 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
         
 }
 
+//====================UTILITIES=================================
+
 
 
 function openCheck(modal) {
@@ -67,33 +95,6 @@ function openCheck(modal) {
     console.log("modal closed");
   }
 }
-
-newBookButton.addEventListener("click", () => {
-    modal.showModal();
-    openCheck(modal);
-})
-
-newBookButton.addEventListener("keydown", (event) => {
-    if(event.key === "Enter" && newBookButton.focus()) {
-        modal.showModal();
-        openCheck(modal);
-    }
-})
-
-
-closeButton.addEventListener("click", () => {
-    modal.close();
-    openCheck(modal);
-})
-
-closeButton.addEventListener("keydown", (event) => {
-    if(event.key === "Escape" ||
-        (event.key ==="Enter" && closeButton.focus())
-    ) {
-    modal.close();
-    openCheck(modal);
-    }
-})
 
 
 function cleanString(string) {
@@ -108,37 +109,71 @@ function cleanString(string) {
     return cleanedString;
 }
 
+function capitaliseAllWords(string) {
+    if(typeof string !== "string") {
+        return "not a string"
+    }
+    if(string.length === 1) {
+        return string.toUpperCase();
+    }
 
-function sortAlphabetically(arrayOfObjects) {
+    let wordsArray = string.split(" ");
+    let sortedArray = [];
+    for (let word of wordsArray) {
+        if(word.match(/^(\w\.)+/)) {
+            // console.log(`${word} has multiple dots`);
+            word = word.toUpperCase();
+            sortedArray.push(word);
+        }
+        else {
+            // console.log(`${word} doesn't contain multiple dots`);
+            let firstLetter = word.slice(0,1).toUpperCase();
+            let restOfWord = word.slice(1).toLowerCase();
+            let capitalisedWord = firstLetter + restOfWord;
+            word = capitalisedWord;
+            sortedArray.push(word);
+        }
+
+    }
+    sortedArray = sortedArray.join(" ");
+    // console.log(`capitilise all words output is: ${sortedArray}`)
+    return sortedArray
+}
+/*----Form Validation helper funcs----*/
+
+
+function checkIfValidInputPattern(inputValue) {
+    if (typeof inputValue !== "string") {
+        console.log(typeof inputValue);
+        return;
+    }
+    let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+    console.log(validPattern.test(inputValue));
+    return validPattern.test(inputValue);
+}
+
+function checkInputWordLengths(inputValue) {
     
-    arrayOfObjects.sort((a, b) => {
-        const firstNameA = cleanString(a.authorFirstName);
-        const firstNameB = cleanString(b.authorFirstName);
-        const lastNameA = cleanString(a.authorLastName);
-        const lastNameB = cleanString(b.authorLastName);
-        const titleA = cleanString(a.title);
-        const titleB = cleanString(b.title);
+    console.log(typeof inputValue);
+    if (typeof inputValue !== "string") {
+        console.log(typeof inputValue);
+        return false
+    }
+    const wordsArray = inputValue.split(" ");
+    // console.log(wordsArray);
+    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
 
-        // Compare last names
-        if(lastNameA < lastNameB) {return -1};
-        if (lastNameA > lastNameB) {return 1};
-        
-        // Compare first names if last names are the same
-        if (firstNameA < firstNameB) {return -1};
-        if (firstNameA > firstNameB) {return 1};
-        
-        // Compare titles if both names are the same
-        if (titleA < titleB) {return -1};
-        if (titleA > titleB) {return 1};
-     
-        return 0;
-
-    });
-
-    //Then  return sorted array of objects
-    return arrayOfObjects;
     
-};
+    if (wordsArray.every(isBelowMaxWordLength)) {
+        console.log(true);
+        return true;
+    }
+    
+     return false; 
+}
+
+
+//==================CORE FUNCTIONS/LOGIC======================
 
 
 function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead) {
@@ -172,7 +207,78 @@ function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead)
     return;
 }
 
+function sortAlphabetically(arrayOfObjects) {
+    
+    arrayOfObjects.sort((a, b) => {
+        const firstNameA = cleanString(a.authorFirstName);
+        const firstNameB = cleanString(b.authorFirstName);
+        const lastNameA = cleanString(a.authorLastName);
+        const lastNameB = cleanString(b.authorLastName);
+        const titleA = cleanString(a.title);
+        const titleB = cleanString(b.title);
 
+        // Compare last names
+        if(lastNameA < lastNameB) {return -1};
+        if (lastNameA > lastNameB) {return 1};
+        
+        // Compare first names if last names are the same
+        if (firstNameA < firstNameB) {return -1};
+        if (firstNameA > firstNameB) {return 1};
+        
+        // Compare titles if both names are the same
+        if (titleA < titleB) {return -1};
+        if (titleA > titleB) {return 1};
+     
+        return 0;
+
+    });
+
+    //Then  return sorted array of objects
+    return arrayOfObjects;
+    
+};
+
+
+function removeBook(event){
+
+    event.stopPropagation();
+    let target = event.target;
+    
+    let bookId = target.getAttribute("class")
+    //clean start so matches id property in prototype
+    let cleanedBookId = bookId.slice(3);
+    
+    //match with book from library and remove
+    library = library.filter((book) => book.id !== cleanedBookId);
+    
+    //find card id for book and remove
+    let bookToRemove = document.getElementById(bookId);
+    bookToRemove.remove();
+
+    return
+
+};
+
+//need to link the ifRead span textContent to books ifRead property value
+function changeIfReadBook(event) {
+    console.log(event);
+    event.stopPropagation();
+    let target = event.target;
+    
+    //clean start so matches id property in prototype
+    let bookId = target.getAttribute("class");
+    let cleanedBookId = bookId.slice(3);
+    
+    let ifReadValue = document.querySelector(`#${bookId} > div:last-of-type > span:last-child`);
+    for (let book of library) {
+        if(book.id === cleanedBookId) {
+            ifReadValue.textContent = book.toggleIfRead();
+            console.log("We have a match");
+        }
+    }
+};
+
+//=================UI RENDERING============================
 
 function displayBooksOnPage(array) {
     
@@ -242,19 +348,35 @@ function displayBooksOnPage(array) {
 
 }
 
+//------------------------Event Listeners----------------------
 
-let authorFirstNameInput = document.querySelector("#author-first-name");
-let authorLastNameInput = document.querySelector("#author-last-name");
-let bookTitleInput = document.querySelector("#title-input");
-let pagesInput = document.querySelector("#pages-input");
 
-let authorFirstNameSpan = document.querySelector("#author-first-name-span");
-let authorLastNameSpan = document.querySelector("#author-last-name-span");
-let bookTitleSpan = document.querySelector("#book-title-span");
-bookTitleSpan.style.display = "none";
-authorFirstNameSpan.style.display = "none";
-authorLastNameSpan.style.display = "none";
+newBookButton.addEventListener("click", () => {
+    modal.showModal();
+    openCheck(modal);
+})
 
+newBookButton.addEventListener("keydown", (event) => {
+    if(event.key === "Enter" && newBookButton.focus()) {
+        modal.showModal();
+        openCheck(modal);
+    }
+})
+
+
+closeButton.addEventListener("click", () => {
+    modal.close();
+    openCheck(modal);
+})
+
+closeButton.addEventListener("keydown", (event) => {
+    if(event.key === "Escape" ||
+        (event.key ==="Enter" && closeButton.focus())
+    ) {
+    modal.close();
+    openCheck(modal);
+    }
+})
 
 
 form.addEventListener("submit", (event) => {
@@ -283,129 +405,6 @@ form.addEventListener("submit", (event) => {
     modal.close();
     openCheck(modal);
 });
-
-
-let toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type");
-
-let removeBookButtons = document.querySelectorAll(".card button:last-of-type");
-const bookCards = document.querySelectorAll(".card");
-
-
-
-function removeBook(event){
-
-    event.stopPropagation();
-    let target = event.target;
-    
-    let bookId = target.getAttribute("class")
-    //clean start so matches id property in prototype
-    let cleanedBookId = bookId.slice(3);
-    
-    //match with book from library and remove
-    library = library.filter((book) => book.id !== cleanedBookId);
-    
-    //find card id for book and remove
-    let bookToRemove = document.getElementById(bookId);
-    bookToRemove.remove();
-
-    return
-
-};
-
-//need to link the ifRead span textContent to books ifRead property value
-function changeIfReadBook(event) {
-    console.log(event);
-    event.stopPropagation();
-    let target = event.target;
-    
-    //clean start so matches id property in prototype
-    let bookId = target.getAttribute("class");
-    let cleanedBookId = bookId.slice(3);
-    
-    let ifReadValue = document.querySelector(`#${bookId} > div:last-of-type > span:last-child`);
-    for (let book of library) {
-        if(book.id === cleanedBookId) {
-            ifReadValue.textContent = book.toggleIfRead();
-            console.log("We have a match");
-        }
-    }
-};
-
-
-
-/*------------EXTRA STUFF-------------------*/
-
-
-function capitaliseAllWords(string) {
-    if(typeof string !== "string") {
-        return "not a string"
-    }
-    if(string.length === 1) {
-        return string.toUpperCase();
-    }
-
-    let wordsArray = string.split(" ");
-    let sortedArray = [];
-    for (let word of wordsArray) {
-        if(word.match(/^(\w\.)+/)) {
-            // console.log(`${word} has multiple dots`);
-            word = word.toUpperCase();
-            sortedArray.push(word);
-        }
-        else {
-            // console.log(`${word} doesn't contain multiple dots`);
-            let firstLetter = word.slice(0,1).toUpperCase();
-            let restOfWord = word.slice(1).toLowerCase();
-            let capitalisedWord = firstLetter + restOfWord;
-            word = capitalisedWord;
-            sortedArray.push(word);
-        }
-
-    }
-    sortedArray = sortedArray.join(" ");
-    // console.log(`capitilise all words output is: ${sortedArray}`)
-    return sortedArray
-}
-
-
-
-
-
-/*----Form Validation helper funcs----*/
-
-
-function checkIfValidInputPattern(inputValue) {
-    if (typeof inputValue !== "string") {
-        console.log(typeof inputValue);
-        return;
-    }
-    let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-    console.log(validPattern.test(inputValue));
-    return validPattern.test(inputValue);
-}
-
-//why is undefined if just add input without input.value for author and title?
-
-//then gets converted to boolean when this func is called
-function checkInputWordLengths(inputValue) {
-    
-    console.log(typeof inputValue);
-    if (typeof inputValue !== "string") {
-        console.log(typeof inputValue);
-        return false
-    }
-    const wordsArray = inputValue.split(" ");
-    // console.log(wordsArray);
-    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
-
-    
-    if (wordsArray.every(isBelowMaxWordLength)) {
-        console.log(true);
-        return true;
-    }
-    
-     return false; 
-}
 
 //make into two seperate ones and put change display and border in each
 authorFirstNameInput.addEventListener("input", (event) => {
@@ -438,19 +437,30 @@ authorFirstNameInput.addEventListener("input", (event) => {
 
 authorLastNameInput.addEventListener("input", (event) => {
 
-    if (checkInputWordLengths(authorLastNameInput.value) === false) {
-        console.log(false);
-        authorLastNameSpan.style.display = "inline";
-        authorLastNameInput.style.borderColor = "red";
+    //change border colour if invalid
+    if (checkIfValidInputPattern(authorLastNameInput.value) === false
+     || checkInputWordLengths(authorLastNameInput.value) === false) {
+            authorLastNameInput.style.borderColor = "red";     
+    //change to blue if valid
+    } else {
+            authorLastNameInput.style.borderColor = "blue";
     }
-    else {
-        authorLastNameSpan.style.display = "none"
-        authorLastNameInput.style.borderColor = "blue"
-    };
 
+    //if input is empty
     if (!authorLastNameInput.value) {
         authorLastNameInput.style.borderColor = "black";
     }
+
+    //display error message if any words are over 28 characters long
+    if (checkInputWordLengths(authorLastNameInput.value) === false) {
+        console.log("this displayed max character message");
+        authorLastNameSpan.style.display = "inline";
+    }
+    //otherwise hide the message
+    else {
+        console.log("this displayed when characters below 28");
+        authorLastNameSpan.style.display = "none";
+    };
 })
 
 
@@ -471,6 +481,14 @@ bookTitleInput.addEventListener("input", (event) => {
         bookTitleInput.style.borderColor = "black";
     }
 })
+
+//============initial code===============================
+
+//focus new button on page load
+newBookButton.focus();
+
+
+//===============================================================
 
 
 
