@@ -374,25 +374,6 @@ function capitaliseAllWords(string) {
 /*----Form Validation helper funcs----*/
 
 
-function checkIfValidInputValue(inputValue) {
-    let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-    console.log(validPattern.test(inputValue));
-    let validPatternCheckResult = validPattern.test(inputValue)
-    console.log(validPatternCheckResult);
-
-    const wordsArray = inputValue.split(" ");
-    // console.log(wordsArray);
-    const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
-
-    
-    if (wordsArray.every(isBelowMaxWordLength) && validInputCheckResult) {
-        // console.log(true);
-        return true
-    }
-    
-     return false;
-}
-
 function checkIfValidInputPattern(inputValue) {
     if (typeof inputValue !== "string") {
         console.log(typeof inputValue);
@@ -429,14 +410,10 @@ function checkInputWordLengths(inputValue) {
 //make into two seperate ones and put change display and border in each
 authorFirstNameInput.addEventListener("input", (event) => {
     
-
-    // if(checkIfValidInputValue(authorFirstNameInput.value)) {
-    //     authorFirstNameInput.style.borderColor = "red"; 
-    // }
     //change border colour if invalid
     if (checkIfValidInputPattern(authorFirstNameInput.value) === false
      || checkInputWordLengths(authorFirstNameInput.value) === false) {
-            authorFirstNameInput.style.borderColor = "red";
+            authorFirstNameInput.style.borderColor = "red";     
     //change to blue if valid
     } else {
             authorFirstNameInput.style.borderColor = "blue";
@@ -522,6 +499,32 @@ bookTitleInput.addEventListener("input", (event) => {
 
 // capitaliseAllWords("J.r.R. tolkein.");
 // capitaliseAllWords("the girl who played with fire");
+
+
+// function checkIfValidInputValue(inputValue) {
+
+//     if (typeof inputValue !== "string") {
+//         console.log(typeof inputValue);
+//         return;
+//     }
+
+//     let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+//     console.log(validPattern.test(inputValue));
+//     let validInputCheckResult = validPattern.test(inputValue)
+//     console.log(validInputCheckResult);
+
+//     const wordsArray = inputValue.split(" ");
+//     // console.log(wordsArray);
+//     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
+
+    
+//     if (wordsArray.every(isBelowMaxWordLength) && validInputCheckResult) {
+//         console.log(`valid input check returns ${true}`);
+//         return true
+//     }
+//     console.log(`valid input check returns ${false}`);
+//      return false;
+// }
 
 // function cleanWordForSorting(arrayOfObjects) {
 //     //create new array of objects with property values only containing letters and numbers
