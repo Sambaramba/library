@@ -25,17 +25,15 @@
                         <h2>Add New Book Form</h2>
                         <p>Please complete all fields as all are required.</p>
                     </div>
-                    <!-- <fieldset> -->
-                        <!-- <legend id="author">Author</legend> -->
                     <div >
                         <label for="author-first-name">Author First Name/s
                         </label>
                         <input type="text"
                                id="author-first-name"
-                               name="author-first-name" 
+                               name="author-first-name"
                                maxlength="40" 
                                pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
-                               title="Can only include letters, single spaces,apostrophes(') and hyphens(-). Words can only start and end with letters" 
+                               title="Use only letters, single spaces, apostrophes, and hyphens. Words must be at most 28 characters and start and end with a letter." 
                                required/>
                         <span id="author-first-name-span" class="invalid-input">Maximum word length is 28 characters!</span>
                     </div>
@@ -43,14 +41,13 @@
                         <label for="author-last-name">Author Last Name/s</label>
                         <input type="text" 
                                id="author-last-name" 
-                               name="author-last-name" 
+                               name="author-last-name"
                                maxlength="70" 
                                pattern="(?![\s\-'][\s\-'])([A-Za-z]+(?:[\s\-']?[A-Za-z]+)+)"
-                               title="Can only include letters, single spaces,apostrophes(') and hyphens(-). Words can only start and end with letters" 
+                               title="Use only letters, single spaces, apostrophes, and hyphens. Words must be at most 28 characters and start and end with a letter." 
                                required>
                         <span id="author-last-name-span" class="invalid-input">Maximum word length is 28 characters!</span>
                     </div>
-                    <!-- </fieldset> -->
                     <div>
                         <label for="title-input">Book Title</label>
                         <input type="text" id="title-input" name="title" maxlength="100" required>
