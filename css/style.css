@@ -283,7 +283,7 @@ input:not([type="radio"]):user-invalid:focus {
 .invalid-input {
   margin-top: 0.5rem;
   color: red;
-  /* display: none; */
+  display: none;
 }
 
 form > :first-child p {
