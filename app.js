@@ -24,9 +24,6 @@ const pagesInput = document.querySelector("#pages-input");
 const authorFirstNameSpan = document.querySelector("#author-first-name-span");
 const authorLastNameSpan = document.querySelector("#author-last-name-span");
 const bookTitleSpan = document.querySelector("#book-title-span");
-// bookTitleSpan.style.display = "none";
-// authorFirstNameSpan.style.display = "none";
-// authorLastNameSpan.style.display = "none";
 
 const toggleIfReadButtons = document.querySelectorAll(".card button:first-of-type");
 
@@ -88,19 +85,9 @@ function Book(authorFirstName, authorLastName, title, pages, ifRead) {
 
 
 
-function openCheck(modal) {
-  if (modal.open) {
-    console.log("modal open");
-  } else {
-    console.log("modal closed");
-  }
-}
-
-
 function cleanString(string) {
     
     if(typeof string !== "string") {
-        console.log(`${string} is not a string`);
         return "";
     }
 
@@ -121,12 +108,10 @@ function capitaliseAllWords(string) {
     let sortedArray = [];
     for (let word of wordsArray) {
         if(word.match(/^(\w\.)+/)) {
-            // console.log(`${word} has multiple dots`);
             word = word.toUpperCase();
             sortedArray.push(word);
         }
         else {
-            // console.log(`${word} doesn't contain multiple dots`);
             let firstLetter = word.slice(0,1).toUpperCase();
             let restOfWord = word.slice(1).toLowerCase();
             let capitalisedWord = firstLetter + restOfWord;
@@ -136,39 +121,31 @@ function capitaliseAllWords(string) {
 
     }
     sortedArray = sortedArray.join(" ");
-    // console.log(`capitilise all words output is: ${sortedArray}`)
     return sortedArray
 }
+
 /*----Form Validation helper funcs----*/
 
-
 function checkIfValidInputPattern(inputValue) {
+
     if (typeof inputValue !== "string") {
-        console.log(typeof inputValue);
         return;
     }
     let validPattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-    console.log(validPattern.test(inputValue));
     return validPattern.test(inputValue);
 }
 
 function checkInputWordLengths(inputValue) {
-    
-    console.log(typeof inputValue);
+
     if (typeof inputValue !== "string") {
-        console.log(typeof inputValue);
         return false
     }
     const wordsArray = inputValue.split(" ");
-    // console.log(wordsArray);
     const isBelowMaxWordLength = (currentWord) => currentWord.length < 29;
 
-    
     if (wordsArray.every(isBelowMaxWordLength)) {
-        console.log(true);
         return true;
     }
-    
      return false; 
 }
 
@@ -189,7 +166,6 @@ function addBookToLibrary(authorFirstName, authorLastName, title, pages, ifRead)
     //Code to stop adding duplicates
     for (const element of library) {
         if (title === element.title && author === element.author) {
-            console.log("book is already in library");
             alert("book is already in library");
             return "is duplicate"
         }
@@ -261,7 +237,6 @@ function removeBook(event){
 
 //need to link the ifRead span textContent to books ifRead property value
 function changeIfReadBook(event) {
-    console.log(event);
     event.stopPropagation();
     let target = event.target;
     
@@ -273,7 +248,6 @@ function changeIfReadBook(event) {
     for (let book of library) {
         if(book.id === cleanedBookId) {
             ifReadValue.textContent = book.toggleIfRead();
-            console.log("We have a match");
         }
     }
 };
@@ -353,20 +327,17 @@ function displayBooksOnPage(array) {
 
 newBookButton.addEventListener("click", () => {
     modal.showModal();
-    openCheck(modal);
 })
 
 newBookButton.addEventListener("keydown", (event) => {
     if(event.key === "Enter" && newBookButton.focus()) {
         modal.showModal();
-        openCheck(modal);
     }
 })
 
 
 closeButton.addEventListener("click", () => {
     modal.close();
-    openCheck(modal);
 })
 
 closeButton.addEventListener("keydown", (event) => {
@@ -374,7 +345,6 @@ closeButton.addEventListener("keydown", (event) => {
         (event.key ==="Enter" && closeButton.focus())
     ) {
     modal.close();
-    openCheck(modal);
     }
 })
 
@@ -383,7 +353,6 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
     const formData = new FormData(form);
     let authorFirstNameValue = formData.get("author-first-name");
-    console.log(authorFirstNameValue);
     let authorLastNameValue = formData.get("author-last-name");
     let titleValue = formData.get("title");
     let pagesValue = formData.get("pages");
@@ -393,8 +362,6 @@ form.addEventListener("submit", (event) => {
     if (checkInputWordLengths(authorFirstNameValue) === false ||
         checkInputWordLengths(authorLastNameValue) === false ||
         checkInputWordLengths(titleValue) === false) {
-            console.log("maximum word length is 28");
-            // alert(authorFirstNameInput.getAttribute("title"));
             return;
         };
     cardContainer.innerHTML = "";
@@ -403,7 +370,6 @@ form.addEventListener("submit", (event) => {
     sortAlphabetically(library);
     displayBooksOnPage(library);
     modal.close();
-    openCheck(modal);
 });
 
 //make into two seperate ones and put change display and border in each
@@ -425,12 +391,10 @@ authorFirstNameInput.addEventListener("input", (event) => {
 
     //display error message if any words are over 28 characters long
     if (checkInputWordLengths(authorFirstNameInput.value) === false) {
-        console.log("this displayed max character message");
         authorFirstNameSpan.style.display = "inline";
     }
     //otherwise hide the message
     else {
-        console.log("this displayed when characters below 28");
         authorFirstNameSpan.style.display = "none"
     };
 })
@@ -453,12 +417,10 @@ authorLastNameInput.addEventListener("input", (event) => {
 
     //display error message if any words are over 28 characters long
     if (checkInputWordLengths(authorLastNameInput.value) === false) {
-        console.log("this displayed max character message");
         authorLastNameSpan.style.display = "inline";
     }
     //otherwise hide the message
     else {
-        console.log("this displayed when characters below 28");
         authorLastNameSpan.style.display = "none";
     };
 })
@@ -468,7 +430,6 @@ authorLastNameInput.addEventListener("input", (event) => {
 bookTitleInput.addEventListener("input", (event) => {
 
     if (checkInputWordLengths(bookTitleInput.value) === false) {
-        console.log(false);
         bookTitleSpan.style.display = "inline";
         bookTitleInput.style.borderColor = "red";
     }
@@ -496,6 +457,10 @@ newBookButton.focus();
 
 /*-----------UNUSED CODE ---------------------*/
 
+// bookTitleSpan.style.display = "none";
+// authorFirstNameSpan.style.display = "none";
+// authorLastNameSpan.style.display = "none";
+
 //------------------function test values--------------------//
 
 // addBookToLibrary("Steig", "Larsson", "The Girl With the Dragon Tattoo", 644, "Y");
@@ -518,6 +483,14 @@ newBookButton.focus();
 // capitaliseAllWords("J.r.R. tolkein.");
 // capitaliseAllWords("the girl who played with fire");
 
+
+// function openCheck(modal) {
+//   if (modal.open) {
+//     console.log("modal open");
+//   } else {
+//     console.log("modal closed");
+//   }
+// }
 
 // function checkIfValidInputValue(inputValue) {
 
